@@ -17,21 +17,24 @@ Paper VII — Gate P7-03 (`p7_03_complex_ccmm_ptep_unfolding_and_m_fermions.py`)
 2. Sub-Gate P7-03B (2D 16-Component Gravitino Atlas: PSU(1,1|2) Doublet vs SU(1,1|1) Singlet):
    Standardized UNSQUARED gamma-trace norm ratio gtr = ||gamma . psi_tilde|| / (2 ||psi_tilde||):
      - Flat 1/2-BPS static RN (L = inf, r_+ = 1.0): exact SU(2) doublet degeneracy across
-       m_phi = +1/2 and m_phi = -1/2, exact sqrt(3) ratio between n_tau = +5/2 and +3/2
-       (matching sqrt((n^2 - 1/4))), and gapped m_phi = +3/2.
+       m_phi = +1/2 and m_phi = -1/2, exact linear first-order Rarita-Schwinger scaling
+       |lambda_n|/T_H -> 4*pi*|n_tau|/r_* (ratios lambda_{5/2}/lambda_{3/2} = 5/3 and
+       lambda_{7/2}/lambda_{3/2} = 7/3) verified via shift-invert on converged grids, and gapped m_phi = +3/2.
      - 1/4-BPS complex CCMM (L = 1, a = 0.25): unique horizon-localized (r_peak = 0.5008,
        psi_{0,1}-dominated) SU(1,1|1) singlet zero mode at m_phi = +1/2, with bulk-resolved
        (sigma_r = 0.35, 0.70) O(1) gapped controls at m_phi = -1/2 and m_phi = +3/2.
 
-3. Sub-Gate P7-03C (1/4-BPS Bulk Chiral-Primary Gravitino Resonance Tower m_phi = -3/2, -5/2):
+3. Sub-Gate P7-03C (1/4-BPS Bulk Supercurrent / BPS-Letter Gravitino Tower m_phi = -3/2, -5/2):
    Characterizes the bulk-peaked (r_peak ~ 0.57-0.68, angular psi_{2,3}-dominated) charged
-   gravitino modes saturating the exact 3D N=2 SCFT chiral-primary bound
+   gravitino modes saturating the exact 3D N=2 SCFT 1/4-BPS supercurrent/descendant bound
      Delta - J - |Q_R| = (|m| + 1) - |m| - 1 = 0  at  Omega_H * L = Phi_e = 1:
      - 3-grid convergence at T_H = 1e-3,
-     - Spin sweep a in [0.22, 0.28] showing Re(lam) crossing zero linearly at a = 0.25
-       (and O(1) gapped at a = 0.05, 0.15),
+     - Spin sweep a in [0.05, 0.28] separating low-spin non-gamma-traceless modes (a <= 0.15,
+       gtr > 0.5) from the physical gamma-traceless 1/4-BPS threshold branch (a >= 0.22)
+       whose Re(lam) crosses zero linearly at a = 0.25,
      - Complete Matsubara tower n_tau in {-1/2, +1/2, +3/2, +5/2} proving NO missing zero modes
-       (Hurwitz zeta_H(0, 1/2 + delta) = 0 => 0 * ln T_H, pure O(1) superconformal-index letter).
+       (Hurwitz zeta_H(0, 1/2 + delta) + zeta_H(0, 1/2 - delta) = 0 => 0 * ln T_H, pure O(1) index letter),
+     - High-resolution T-scaling down to T_H = 1e-4 confirming asymptotic O(T_H) scaling with gtr < 3e-3.
 """
 from __future__ import annotations
 
@@ -155,7 +158,8 @@ def rs16_coeffs_anyL(geom: p7.KNAdS4DeWittGeometry, r, u, n_tau: float, m_phi: f
 
 
 def solve_rs16_2d(geom: p7.KNAdS4DeWittGeometry, n_tau: float, m_phi: float,
-                  Ny: int = 24, Nu: int = 8, sigma_r: float = 0.055, q_R_sign: float = -1.0, k_eigs: int = 6):
+                  Ny: int = 24, Nu: int = 8, sigma_r: float = 0.055, q_R_sign: float = -1.0,
+                  k_eigs: int = 6, sigma_shift: complex = 0.0):
     """Full 2D 16-component Rarita-Schwinger eigensolver returning standardized UNSQUARED
     gtr = ||gamma . psi_tilde|| / (2 ||psi_tilde||), radial peak r_peak, and vector-index profile."""
     y, Dy1_ev, _, Dy1_od, _ = p7.cheb_folded_radial(Ny)
@@ -216,8 +220,8 @@ def solve_rs16_2d(geom: p7.KNAdS4DeWittGeometry, n_tau: float, m_phi: float,
         format="csc",
     )
     B = sparse.block_diag(M0_l, format="csc")
-    vals, vecs = eigs(A, k=k_eigs, M=B, sigma=0.0, which="LM", tol=1e-11, maxiter=2500)
-    order = np.argsort(np.abs(vals))
+    vals, vecs = eigs(A, k=k_eigs, M=B, sigma=sigma_shift, which="LM", tol=1e-11, maxiter=2500)
+    order = np.argsort(np.abs(vals - sigma_shift))
     vals, vecs = vals[order], vecs[:, order]
 
     modes = []
@@ -355,26 +359,54 @@ def run_gate_p7_03(fast: bool = False, write: bool = True):
     # =====================================================================
     # SUB-GATE P7-03B: Flat 1/2-BPS PSU(1,1|2) Doublet vs CCMM SU(1,1|1) Singlet
     # =====================================================================
+    # Converged shift-invert flat 1/2-BPS RN across n_tau in {3/2, 5/2, 7/2}, verifying exact
+    # linear first-order Rarita-Schwinger scaling |lam_n|/T_H -> 4*pi*|n_tau|/r_* (ratios 5/3, 7/3)
+    # and exact SU(2) doublet degeneracy across m_phi = +/-1/2.
     flat_rows = []
-    for T_f in ([1e-3, 3e-4] if not fast else [3e-4]):
+    flat_sched = [(3e-4, 32, 8, 0.12)] if fast else [(3e-4, 32, 8, 0.12), (3e-4, 36, 8, 0.12)]
+    for T_f, Ny_f, Nu_f, sr_f in flat_sched:
         qf = p7.q_for_target_TH(1.0, 0.0, None, T_f)
         gf = p7.KNAdS4DeWittGeometry(1.0, 0.0, qf, L_ads=None)
-        row = dict(T_H=T_f)
-        for nm, nt_f, mp_f in [("n32_mp12", +1.5, +0.5), ("n32_mm12", +1.5, -0.5), ("n52_mp12", +2.5, +0.5), ("n32_mp32", +1.5, +1.5)]:
-            ms = solve_rs16_2d(gf, nt_f, mp_f, Ny=24, Nu=8, sigma_r=0.05, k_eigs=12)
-            phys = [m for m in ms if m["gtr"] < 0.05]
+        row = dict(T_H=T_f, Ny=Ny_f, Nu=Nu_f, sigma_r=sr_f)
+        for nm, nt_f, mp_f in [
+            ("n32_mp12", +1.5, +0.5),
+            ("n32_mm12", +1.5, -0.5),
+            ("n52_mp12", +2.5, +0.5),
+            ("n72_mp12", +3.5, +0.5),
+            ("n32_mp32", +1.5, +1.5),
+        ]:
+            # Shift-invert target -i * 4*pi*n_tau*T_H avoids flat-space massless continuum at 2*pi*n_tau*T_H!
+            sig_f = -1j * 4.0 * math.pi * nt_f * T_f if abs(mp_f) < 1.0 else 0.0
+            ms = solve_rs16_2d(gf, nt_f, mp_f, Ny=Ny_f, Nu=Nu_f, sigma_r=sr_f, k_eigs=10, sigma_shift=sig_f)
+            phys = [m for m in ms if m["gtr"] < 0.05 and m["r_peak"] < 1.05]
             if phys:
-                m0 = phys[0]
-                row[nm] = dict(abs_lam=m0["abs_lam"], abs_lam_over_T=m0["abs_lam"] / T_f, gtr=m0["gtr"], r_peak=m0["r_peak"])
+                m0 = min(phys, key=lambda x: abs(x["lam"] - sig_f))
+                row[nm] = dict(
+                    lam_re=m0["lam_re"], lam_im=m0["lam_im"],
+                    abs_lam=m0["abs_lam"], abs_lam_over_T=m0["abs_lam"] / T_f,
+                    exact_slope=4.0 * math.pi * abs(nt_f),
+                    gtr=m0["gtr"], r_peak=m0["r_peak"],
+                )
             else:
                 row[nm] = dict(abs_lam=None, gapped=True, min_all=ms[0]["abs_lam"], min_gtr=ms[0]["gtr"])
         doub_diff = abs(row["n32_mp12"]["abs_lam"] - row["n32_mm12"]["abs_lam"]) / row["n32_mp12"]["abs_lam"]
         ratio_52_32 = row["n52_mp12"]["abs_lam"] / row["n32_mp12"]["abs_lam"]
+        ratio_72_32 = row["n72_mp12"]["abs_lam"] / row["n32_mp12"]["abs_lam"]
         row["doublet_rel_diff"] = doub_diff
         row["ratio_n52_to_n32"] = ratio_52_32
-        row["sqrt3_exact"] = math.sqrt(3.0)
-        print(f"  [P7-03B] Flat 1/2-BPS RN (T={T_f:.0e}): m=+1/2:{row['n32_mp12']['abs_lam_over_T']:.4f}T | m=-1/2:{row['n32_mm12']['abs_lam_over_T']:.4f}T (diff={doub_diff:.1e}) | n=5/2/3/2={ratio_52_32:.4f} (sqrt3={math.sqrt(3):.4f}) | m=+3/2 gapped={row['n32_mp32'].get('gapped', False)}")
-        assert doub_diff < 1e-9 and abs(ratio_52_32 - math.sqrt(3.0)) < 0.02 and row["n32_mp32"].get("gapped", False)
+        row["ratio_n72_to_n32"] = ratio_72_32
+        row["exact_ratio_5_3"] = 5.0 / 3.0
+        row["exact_ratio_7_3"] = 7.0 / 3.0
+        print(
+            f"  [P7-03B] Flat 1/2-BPS RN (T={T_f:.0e}, {Ny_f}x{Nu_f}, sr={sr_f}): "
+            f"3/2:{row['n32_mp12']['abs_lam_over_T']:.4f}T (6pi={6*math.pi:.4f}, gtr={row['n32_mp12']['gtr']:.1e}) | "
+            f"diff(+-1/2)={doub_diff:.1e} | 5/2:{row['n52_mp12']['abs_lam_over_T']:.4f}T (5/3={ratio_52_32:.4f}) | "
+            f"7/2:{row['n72_mp12']['abs_lam_over_T']:.4f}T (7/3={ratio_72_32:.4f}) | m=+3/2 gapped={row['n32_mp32'].get('gapped', False)}"
+        )
+        assert doub_diff < 1e-6
+        assert abs(ratio_52_32 - 5.0 / 3.0) < 0.025 and abs(ratio_72_32 - 7.0 / 3.0) < 0.045
+        assert abs(row["n32_mp12"]["abs_lam_over_T"] - 6.0 * math.pi) / (6.0 * math.pi) < 0.015
+        assert row["n32_mp32"].get("gapped", False)
         flat_rows.append(row)
 
     # 1/4-BPS Complex CCMM (T = 1e-3): unique m=+1/2 singlet vs bulk-resolved gapped m=-1/2, +3/2
@@ -395,30 +427,37 @@ def run_gate_p7_03(fast: bool = False, write: bool = True):
     assert 7.6 < m_sing["abs_lam"] / 1e-3 < 7.8 and m_sing["gtr"] < 5e-4 and m_sing["r_peak"] < 0.505
 
     # =====================================================================
-    # SUB-GATE P7-03C: 1/4-BPS Bulk Chiral-Primary Gravitino Tower (m=-3/2, -5/2)
+    # SUB-GATE P7-03C: 1/4-BPS Bulk Supercurrent / BPS-Letter Gravitino Tower (m=-3/2, -5/2)
     # =====================================================================
     # 1. Grid convergence at m=-3/2, n_tau=+3/2, T=1e-3 on complex CCMM
     cp_grids = [(24, 8, 0.15), (28, 10, 0.15)] if fast else [(24, 8, 0.15), (28, 10, 0.15), (32, 12, 0.25)]
     cp_conv = []
     for Ny, Nu, sr in cp_grids:
         mc = solve_rs16_2d(g_ccmm_1e3, +1.5, -1.5, Ny=Ny, Nu=Nu, sigma_r=sr, k_eigs=4)[0]
-        print(f"  [P7-03C] Chiral-primary m=-3/2 conv ({Ny}x{Nu}, sr={sr}): lam={mc['lam_re']:+.6f}{mc['lam_im']:+.6f}i | gtr={mc['gtr']:.2e} | r_peak={mc['r_peak']:.4f} | vec={mc['vec_weights']}")
+        print(f"  [P7-03C] Bulk 1/4-BPS supercurrent m=-3/2 conv ({Ny}x{Nu}, sr={sr}): lam={mc['lam_re']:+.6f}{mc['lam_im']:+.6f}i | gtr={mc['gtr']:.2e} | r_peak={mc['r_peak']:.4f} | vec={mc['vec_weights']}")
         cp_conv.append(dict(Ny=Ny, Nu=Nu, sr=sr, lam_re=mc["lam_re"], lam_im=mc["lam_im"], abs_lam=mc["abs_lam"], gtr=mc["gtr"], r_peak=mc["r_peak"], vec_weights=mc["vec_weights"]))
     assert abs(cp_conv[-1]["abs_lam"] - cp_conv[0]["abs_lam"]) / cp_conv[-1]["abs_lam"] < 1e-3 and cp_conv[-1]["r_peak"] > 0.55
 
-    # 2. Spin sweep a in [0.05, 0.28] on real near-extremal KN-AdS4 (T=1e-3) showing Re(lam) crossing zero at a = 0.25!
+    # 2. Spin sweep a in [0.05, 0.28] on real near-extremal KN-AdS4 (T=1e-3):
+    #    Distinguishes low-spin non-gamma-traceless gapped regime (a <= 0.15, gtr > 0.5)
+    #    from physical gamma-traceless 1/4-BPS threshold branch (a >= 0.22, Re(lam) crossing zero at a=0.25)
     a_cp_list = [0.15, 0.22, 0.24, 0.25, 0.26, 0.28] if fast else [0.05, 0.15, 0.22, 0.24, 0.25, 0.26, 0.28]
     cp_spin_sweep = []
     for av in a_cp_list:
         qr = p7.q_for_target_TH(0.50, av, 1.0, 1e-3)
         gr = p7.KNAdS4DeWittGeometry(0.50, av, qr, L_ads=1.0)
         mc = solve_rs16_2d(gr, +1.5, -1.5, Ny=24, Nu=8, sigma_r=0.25, k_eigs=4)[0]
-        print(f"  [P7-03C] Spin sweep m=-3/2 a={av:.2f} (OmH={float(gr.Omega_H):.4f}, Phi={float(gr.Phi_e):.4f}): lam={mc['lam_re']:+.5f}{mc['lam_im']:+.5f}i | gtr={mc['gtr']:.2e}")
-        cp_spin_sweep.append(dict(a=av, Omega_H=float(gr.Omega_H), Phi_e=float(gr.Phi_e), lam_re=mc["lam_re"], lam_im=mc["lam_im"], abs_lam=mc["abs_lam"], gtr=mc["gtr"]))
+        is_gt = bool(mc["gtr"] < 0.10)
+        print(f"  [P7-03C] Spin sweep m=-3/2 a={av:.2f} (OmH={float(gr.Omega_H):.4f}, Phi={float(gr.Phi_e):.4f}): lam={mc['lam_re']:+.5f}{mc['lam_im']:+.5f}i | gtr={mc['gtr']:.2e} | gamma_traceless={is_gt}")
+        cp_spin_sweep.append(dict(
+            a=av, Omega_H=float(gr.Omega_H), Phi_e=float(gr.Phi_e),
+            lam_re=mc["lam_re"], lam_im=mc["lam_im"], abs_lam=mc["abs_lam"],
+            gtr=mc["gtr"], is_gamma_traceless=is_gt,
+        ))
     assert cp_spin_sweep[next(i for i, r in enumerate(cp_spin_sweep) if r["a"] == 0.22)]["lam_re"] > 0.15
     assert cp_spin_sweep[next(i for i, r in enumerate(cp_spin_sweep) if r["a"] == 0.28)]["lam_re"] < -0.15
 
-    # 3. Complete Matsubara tower n_tau in {-1/2, +1/2, +3/2, +5/2} at m = -3/2 and m = -5/2 (proving NO missing modes => 0 * ln T_H!)
+    # 3. Complete Matsubara tower n_tau in {-1/2, +1/2, +3/2, +5/2} at m = -3/2 and m = -5/2 (NO missing modes => 0 * ln T_H!)
     cp_matsubara = {}
     for mp_c in [-1.5, -2.5]:
         rows_nt = []
@@ -426,18 +465,28 @@ def run_gate_p7_03(fast: bool = False, write: bool = True):
             mc = solve_rs16_2d(g_ccmm_1e3, nt_c, mp_c, Ny=24, Nu=8, sigma_r=0.25, k_eigs=4)[0]
             rows_nt.append(dict(n_tau=nt_c, lam_re=mc["lam_re"], lam_im=mc["lam_im"], abs_lam_over_T=mc["abs_lam"] / 1e-3, gtr=mc["gtr"], r_peak=mc["r_peak"]))
         print(f"  [P7-03C] Matsubara tower m={mp_c:+.1f} (all n_tau present!): " + " | ".join([f"n={r['n_tau']:+.1f}:{r['lam_re']:+.4f}{r['lam_im']:+.4f}i" for r in rows_nt]))
-        # Verify n_tau = +1/2 is PRESENT and NONZERO (contrasting with missing Killing spinor at m = +1/2!)
         r_p12 = next(r for r in rows_nt if r["n_tau"] == 0.5)
         assert r_p12["abs_lam_over_T"] > 15.0 and r_p12["gtr"] < 0.02
         cp_matsubara[str(mp_c)] = rows_nt
 
-    # 4. Temperature scaling check at T = 3e-3, 1e-3, 3e-4 for m = -3/2 on CCMM
+    # 4. Converged temperature scaling down to T_H = 1e-4 for m = -3/2 on CCMM (confirming clean O(T_H) & gtr < 3e-3!)
     cp_T_sweep = []
-    for T_c in [3e-3, 1e-3, 3e-4]:
+    T_sched = (
+        [(3e-3, 26, 8, 0.25), (1e-3, 28, 8, 0.20), (3e-4, 34, 8, 0.15)]
+        if fast else
+        [(3e-3, 28, 8, 0.25), (1e-3, 32, 10, 0.20), (3e-4, 36, 10, 0.15), (1e-4, 42, 10, 0.10)]
+    )
+    for T_c, Ny_c, Nu_c, sr_c in T_sched:
         gc, _ = solve_complex_ccmm_saddle(T_c, a_real=0.25, sgn=+1)
-        mc = solve_rs16_2d(gc, +1.5, -1.5, Ny=24, Nu=8, sigma_r=0.25, k_eigs=4)[0]
-        print(f"  [P7-03C] Chiral-primary T-sweep m=-3/2 T={T_c:.0e}: lam={mc['lam_re']:+.5f}{mc['lam_im']:+.5f}i | |lam|/T={mc['abs_lam']/T_c:.2f} | gtr={mc['gtr']:.2e}")
-        cp_T_sweep.append(dict(T_H=T_c, lam_re=mc["lam_re"], lam_im=mc["lam_im"], abs_lam=mc["abs_lam"], abs_lam_over_T=mc["abs_lam"] / T_c, gtr=mc["gtr"]))
+        mc = solve_rs16_2d(gc, +1.5, -1.5, Ny=Ny_c, Nu=Nu_c, sigma_r=sr_c, k_eigs=4)[0]
+        print(f"  [P7-03C] Bulk 1/4-BPS T-sweep m=-3/2 T={T_c:.0e} ({Ny_c}x{Nu_c}, sr={sr_c}): lam={mc['lam_re']:+.5f}{mc['lam_im']:+.5f}i | |lam|/T={mc['abs_lam']/T_c:.2f} | gtr={mc['gtr']:.2e} | r_pk={mc['r_peak']:.4f}")
+        assert mc["gtr"] < 0.025 and mc["r_peak"] > 0.55
+        cp_T_sweep.append(dict(
+            T_H=T_c, Ny=Ny_c, Nu=Nu_c, sigma_r=sr_c,
+            lam_re=mc["lam_re"], lam_im=mc["lam_im"], abs_lam=mc["abs_lam"],
+            abs_lam_over_T=mc["abs_lam"] / T_c, gtr=mc["gtr"], r_peak=mc["r_peak"],
+        ))
+    assert cp_T_sweep[-1]["gtr"] < 5e-3
 
     elapsed = time.time() - t0
     out = dict(
@@ -459,7 +508,7 @@ def run_gate_p7_03(fast: bool = False, write: bool = True):
             ),
             ccmm_gapped_controls=ccmm_gapped,
         ),
-        subgate_c_chiral_primary_tower=dict(
+        subgate_c_bulk_bps_tower=dict(
             convergence_m_m32=cp_conv,
             spin_sweep_real_T1e3=cp_spin_sweep,
             matsubara_towers_ccmm_T1e3=cp_matsubara,

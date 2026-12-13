@@ -49,20 +49,20 @@ def verify_hurwitz_zeta_chiral_vs_susy():
     """Exact analytic verification of the Hurwitz zeta-function contrast between:
       (i)  SU(1,1|1) gravitino zero-mode tower (m_phi = +1/2): missing n_tau = +1/2 Killing spinor
            => sum_{n in Z+1/2, n != 1/2} 1 = zeta_H(0, 1/2) - 1 = 0 - 1 = -1  =>  -1 * ln T_H (per complex pair),
-      (ii) Bulk 1/4-BPS chiral-primary tower (m_phi = -3/2, -5/2, ...): ALL n_tau in Z+1/2 present!
+      (ii) Bulk 1/4-BPS supercurrent/descendant tower (m_phi = -3/2, -5/2, ...): ALL n_tau in Z+1/2 present!
            => sum_{n in Z+1/2} 1 = zeta_H(0, 1/2 + delta) + zeta_H(0, 1/2 - delta) = (-delta) + (+delta) = 0  =>  0 * ln T_H!
     Recall exact Bernoulli identity: zeta_H(0, a) = 1/2 - a for all a."""
     # Verify exact cancellation zeta_H(0, 1/2 + delta) + zeta_H(0, 1/2 - delta) == 0 for arbitrary thermal shift delta:
     deltas = [0.0, 0.13, 0.25, 0.41]
     sym_sums = [(0.5 - (0.5 + d)) + (0.5 - (0.5 - d)) for d in deltas]
     assert max(abs(x) for x in sym_sums) < 1e-15
-    # Verify 3D N=2 SCFT chiral-primary saturation Delta - J - |Q_R| = 0:
+    # Verify 3D N=2 SCFT 1/4-BPS supercurrent/descendant saturation Delta - J - |Q_R| = 0:
     scft_table = [
         dict(field="Graviton (l=j>=2)", Q_R=0, Delta_min="j + 1", J="j", bps_margin="1 (strictly gapped at OmH=Phi=1)"),
-        dict(field="SO(3,2) descendant (|m|=1)", Q_R=0, Delta_min="1", J="1", bps_margin="0 at OmH*L = 1 (exact Hawking-Reall zero mode)"),
+        dict(field="SO(3,2) center-of-mass dipole boost (l=1, |m|=1)", Q_R=0, Delta_min="1", J="1", bps_margin="0 at OmH*L = 1 (exact Hawking-Reall zero mode)"),
         dict(field="Graviphoton (l=j>=1)", Q_R=0, Delta_min="j + 1", J="j", bps_margin="1 (strictly gapped at OmH=Phi=1)"),
         dict(field="Gravitino aligned (m=+1/2)", Q_R=-1, Delta_min="NHEG AdS2", J="1/2", bps_margin="SU(1,1|1) zero mode (missing n=+1/2 => -1 ln T_H)"),
-        dict(field="Gravitino chiral primary (m=-3/2,-5/2,...)", Q_R=-1, Delta_min="|m| + 1", J="|m|", bps_margin="0 at OmH*L = Phi_e = 1 (all n_tau present => 0 ln T_H)"),
+        dict(field="Gravitino 1/4-BPS supercurrent/descendant (m=-3/2,-5/2,...)", Q_R=-1, Delta_min="|m| + 1", J="|m|", bps_margin="0 at OmH*L = Phi_e = 1 (all n_tau present => 0 ln T_H)"),
     ]
     return dict(
         zeta_H_full_tower_sum=0.0,
@@ -86,7 +86,7 @@ def run_gate_p7_04(fast: bool = False, write: bool = True):
         thermo_rows.append(row)
 
     zeta_scft = verify_hurwitz_zeta_chiral_vs_susy()
-    print(f"  [P7-04B] Hurwitz zeta chiral-primary cancellation err={zeta_scft['sym_cancellation_max_err']:.1e} (full tower: 0*ln T_H vs missing Killing spinor: -1*ln T_H)")
+    print(f"  [P7-04B] Hurwitz zeta bulk 1/4-BPS cancellation err={zeta_scft['sym_cancellation_max_err']:.1e} (full tower: 0*ln T_H vs missing Killing spinor: -1*ln T_H)")
 
     # Cross-gate consistency checks if archived JSONs exist
     cross_checks = {}
@@ -115,8 +115,8 @@ def run_gate_p7_04(fast: bool = False, write: bool = True):
         d3 = json.loads(p3_path.read_text())
         cross_checks["p7_03_ccmm_unfolded_sep"] = d3["subgate_a_ccmm_unfolding"]["continuation"][-1]["separation"]
         cross_checks["p7_03_flat_doublet_diff"] = d3["subgate_b_gravitino_atlas"]["flat_half_bps_doublet"][-1]["doublet_rel_diff"]
-        cross_checks["p7_03_cp_m32_r_peak"] = d3["subgate_c_chiral_primary_tower"]["convergence_m_m32"][-1]["r_peak"]
-        print(f"  [P7-04C] Cross-checked P7-03: CCMM sep={cross_checks['p7_03_ccmm_unfolded_sep']:.4f} | Flat doublet diff={cross_checks['p7_03_flat_doublet_diff']:.2e} | CP r_peak={cross_checks['p7_03_cp_m32_r_peak']:.4f}")
+        cross_checks["p7_03_bps_m32_r_peak"] = d3["subgate_c_bulk_bps_tower"]["convergence_m_m32"][-1]["r_peak"]
+        print(f"  [P7-04C] Cross-checked P7-03: CCMM sep={cross_checks['p7_03_ccmm_unfolded_sep']:.4f} | Flat doublet diff={cross_checks['p7_03_flat_doublet_diff']:.2e} | Bulk 1/4-BPS r_peak={cross_checks['p7_03_bps_m32_r_peak']:.4f}")
 
     # Unified Papers I-VII Cross-Dimensional & Non-Axisymmetric Ledger
     master_ledger = [
@@ -126,7 +126,7 @@ def run_gate_p7_04(fast: bool = False, write: bool = True):
         dict(paper="Paper IV", background="5D CCLP 1/16-BPS (m=0)", symmetry="SU(1,1|1), U(1)^3", lnT_coeff="Exact 0 ln T (mixed fixed-J)", pt_ep="Falsified in O_cov (UV/gauge artifact)", key_result="5D DeWitt R_xi, CCMM SUSY map, zero-parameter BHIT slopes"),
         dict(paper="Paper V", background="4D KN-AdS4 DeWitt R_xi (m=0)", symmetry="SU(1,1|1) complex CCMM", lnT_coeff="Exact 0 ln T (holonomy-shifted)", pt_ep="Confirmed gauge-invariant (n_tau=1, m=0)", key_result="Exact 4D DeWitt R_xi invariance, bilinear norm flip, CCMM pairing"),
         dict(paper="Paper VI", background="5D 3-Charge STU Wu (m=0)", symmetry="SU(1,1|1) + 2 dilatons", lnT_coeff="Exact 0 ln T (K_R^hol/C_Sch = 1)", pt_ep="Falsified in O_cov (strictly real)", key_result="28-comp gravitino+gaugino, BF-bound dilatons, exact STU SUSY"),
-        dict(paper="Paper VII", background="4D KN-AdS4 & Flat RN (m != 0)", symmetry="SO(3) -> U(1)_phi; PSU(1,1|2) vs SU(1,1|1)", lnT_coeff="3/2 ln T -> 1/2 ln T + ln(OmH/2pi); CP tower 0 ln T", pt_ep="New stationary n_tau=0, m=+/-1 PT-EP + CCMM unfolding of n_tau=1 PT-EP", key_result="12*pi*I*/r^4 SU(2) law, Hawking-Reall OmH*L=1 zero/neg mode, bulk chiral-primary gravitino tower"),
+        dict(paper="Paper VII", background="4D KN-AdS4 & Flat RN (m != 0)", symmetry="SO(3) -> U(1)_phi; PSU(1,1|2) vs SU(1,1|1)", lnT_coeff="3/2 ln T -> 1/2 ln T + ln(OmH/2pi); bulk BPS tower 0 ln T", pt_ep="New stationary n_tau=0, m=+/-1 PT-EP + CCMM unfolding of n_tau=1 PT-EP", key_result="12*pi*G4*I*/r^4 SU(2) law, l=1 SO(3,2) Hawking-Reall mode, bulk 1/4-BPS supercurrent gravitino tower"),
     ]
 
     elapsed = time.time() - t0

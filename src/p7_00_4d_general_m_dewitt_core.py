@@ -24,8 +24,9 @@ Key upgrades for arbitrary azimuthal quantum number m_phi in Z:
        P7-00A: Background Einstein-Maxwell-Lambda + Bianchi residuals < 1e-13
                across real KN-AdS4, flat Kerr, and complexified CCMM saddle.
        P7-00B: Exact 2D gauge/Bianchi identities O_phys G_lift = 0, B_cov O_phys = 0,
-               B_cov O_cov = K_cov B_cov at nonzero m_phi = +1, +2 (and 0), plus
-               exact bolt/North/South Frobenius exponent diagonalization check.
+               B_cov O_cov(xi) = K_cov Xi B_cov at both (1,1) and non-commuting (0.4, 2.5)
+               for nonzero m_phi = +1, +2 (and 0), plus exact bolt/North/South Frobenius
+               exponent diagonalization check.
        P7-00C: 10-digit exact SO(3) multiplet degeneracy oracle on static RN-AdS4
                across m_phi in {-1, 0, +1} (and m_phi = +2 for l = 2).
 """
@@ -131,6 +132,21 @@ def cheb_folded_radial(Ny: int):
     D1_od = D1[np.ix_(pos, pos)] - D1[np.ix_(pos, neg)]
     D2_od = D2[np.ix_(pos, pos)] - D2[np.ix_(pos, neg)]
     return y, D1_ev, D2_ev, D1_od, D2_od
+
+
+def clenshaw_curtis_folded(Ny: int):
+    """Exact Clenshaw-Curtis quadrature weights on folded Chebyshev-Lobatto nodes y in (0, 1)."""
+    N = 2 * Ny + 1
+    theta = math.pi * np.arange(N + 1) / N
+    w = np.zeros(N + 1)
+    ii = np.arange(1, N)
+    v = np.ones(N - 1)
+    for k in range(1, (N - 1) // 2 + 1):
+        v -= 2.0 * np.cos(2.0 * k * theta[ii]) / (4.0 * k * k - 1.0)
+    w[ii] = 2.0 * v / N
+    w[0] = w[N] = 1.0 / (N * N - 1.0) if N % 2 == 0 else 1.0 / (N * N)
+    pos = np.arange(Ny, 0, -1)
+    return w[pos]
 
 
 def cheb_gauss_polar_full(Nu: int):
@@ -878,15 +894,9 @@ def solve_4d_general_m_modes(
     vals, vecs = vals[order], vecs[:, order]
 
     r_grid = meta["r_grid"]; u = meta["u"]; wu = meta["wu"]; dr_dy = meta["dr_dy"]
-    # Clenshaw-Curtis / Chebyshev-Lobatto radial integration weights on folded y in (0,1)
-    # Approximate radial measure using |det(e)| * dr_dy * wu
+    # Exact Clenshaw-Curtis radial weights on folded y in (0, 1) * Chebyshev-Gauss wu * |det(e)|
     det_e = (r_grid[:, None] ** 2 + geom.a_sq * (u[None, :] ** 2)) / geom.Xi
-    # Uniform radial trapz weight on y for positive-definite norm diagnostics
-    wy = np.zeros(Ny)
-    wy[0] = 0.5 * (meta["y"][1] - 0.0)
-    for iy in range(1, Ny - 1):
-        wy[iy] = 0.5 * (meta["y"][iy + 1] - meta["y"][iy - 1])
-    wy[-1] = 0.5 * (1.0 - meta["y"][-2])
+    wy = clenshaw_curtis_folded(Ny)
     w2d = (wy * np.abs(dr_dy))[:, None] * wu[None, :] * np.abs(det_e)
 
     G_DW = build_4d_dewitt_metric_14()
@@ -1008,6 +1018,8 @@ def run_gate_p7_00(fast: bool = False, write: bool = True):
         Phi_test[:, :, c] = (rng.normal() + 1j * rng.normal()) * np.sin(1.3 * R_m + 0.4 * c) * np.cos(1.0 * U_m - 0.2 * c)
 
     alg_results = []
+    xi_test_g, xi_test_A = 0.4, 2.5
+    Xi5_diag = np.array([xi_test_g, xi_test_g, xi_test_g, xi_test_g, xi_test_A], dtype=np.complex128)
     for nt, mp in [(0, 0), (0, +1), (1, +1), (0, +2)]:
         Op = [np.zeros((Nr_p, Nu_p, 14, 14), dtype=np.complex128) for _ in range(6)]
         Oc = [np.zeros((Nr_p, Nu_p, 14, 14), dtype=np.complex128) for _ in range(6)]
@@ -1016,7 +1028,7 @@ def run_gate_p7_00(fast: bool = False, write: bool = True):
         Bc = [np.zeros((Nr_p, Nu_p, 5, 14), dtype=np.complex128) for _ in range(3)]
         for i in range(Nr_p):
             for j in range(Nu_p):
-                pc = g_alg.rxi_14x14_coeffs(r_pts[i], u_pts[j], n_tau=nt, m_phi=mp, xi_g=1.3, xi_A=0.7)
+                pc = g_alg.rxi_14x14_coeffs(r_pts[i], u_pts[j], n_tau=nt, m_phi=mp, xi_g=xi_test_g, xi_A=xi_test_A)
                 for k in range(6):
                     Op[k][i, j] = pc["O_phys"][k]; Oc[k][i, j] = pc["O_cov"][k]; Kc[k][i, j] = pc["K_cov"][k]
                 for k in range(3):
@@ -1025,18 +1037,23 @@ def run_gate_p7_00(fast: bool = False, write: bool = True):
         err_OG = float(np.linalg.norm(_apply_2nd_patch(Dr, Du, *Op, h_pure)[3:-3, 3:-3]) / np.linalg.norm(h_pure[3:-3, 3:-3]))
         opP = _apply_2nd_patch(Dr, Du, *Op, Phi_test)
         err_BO = float(np.linalg.norm(_apply_1st_patch(Dr, Du, *Bc, opP)[3:-3, 3:-3]) / np.linalg.norm(opP[3:-3, 3:-3]))
-        # Exact intertwining: B_cov @ O_cov(xi) == -B_cov @ G_lift @ Xi @ B_cov (test at xi_g=xi_A=1 for K_cov)
+        # Exact non-commuting intertwining at (xi_g=0.4, xi_A=2.5): B_cov O_cov(xi) == K_cov Xi B_cov
+        lhs_Krxi = _apply_1st_patch(Dr, Du, *Bc, _apply_2nd_patch(Dr, Du, *Oc, Phi_test))
+        bPhi = _apply_1st_patch(Dr, Du, *Bc, Phi_test)
+        rhs_Krxi = _apply_2nd_patch(Dr, Du, *Kc, bPhi * Xi5_diag[None, None, :])
+        err_BK_rxi = float(np.linalg.norm((lhs_Krxi - rhs_Krxi)[4:-4, 4:-4]) / np.linalg.norm(lhs_Krxi[4:-4, 4:-4]))
+        # Also verify at xi_g=xi_A=1: B_cov O_cov(1,1) == K_cov B_cov
         pc_x1 = [np.zeros((Nr_p, Nu_p, 14, 14), dtype=np.complex128) for _ in range(6)]
         for i in range(Nr_p):
             for j in range(Nu_p):
                 pc1 = g_alg.rxi_14x14_coeffs(r_pts[i], u_pts[j], n_tau=nt, m_phi=mp, xi_g=1.0, xi_A=1.0)
                 for k in range(6): pc_x1[k][i, j] = pc1["O_cov"][k]
         lhs_K = _apply_1st_patch(Dr, Du, *Bc, _apply_2nd_patch(Dr, Du, *pc_x1, Phi_test))
-        rhs_K = _apply_2nd_patch(Dr, Du, *Kc, _apply_1st_patch(Dr, Du, *Bc, Phi_test))
+        rhs_K = _apply_2nd_patch(Dr, Du, *Kc, bPhi)
         err_BK = float(np.linalg.norm((lhs_K - rhs_K)[4:-4, 4:-4]) / np.linalg.norm(lhs_K[4:-4, 4:-4]))
-        print(f"  [P7-00B] (n_tau={nt}, m_phi={mp:+d}): O_phys*G={err_OG:.2e} | B_cov*O_phys={err_BO:.2e} | B_cov*O_cov-K_cov*B_cov={err_BK:.2e}")
-        assert err_OG < 1e-8 and err_BO < 1e-8 and err_BK < 1e-7
-        alg_results.append(dict(n_tau=nt, m_phi=mp, err_OG=err_OG, err_BO=err_BO, err_BK=err_BK))
+        print(f"  [P7-00B] (n_tau={nt}, m_phi={mp:+d}): O_phys*G={err_OG:.2e} | B_cov*O_phys={err_BO:.2e} | BK(1,1)={err_BK:.2e} | BK(0.4,2.5)={err_BK_rxi:.2e}")
+        assert err_OG < 1e-8 and err_BO < 1e-8 and err_BK < 1e-7 and err_BK_rxi < 1e-7
+        alg_results.append(dict(n_tau=nt, m_phi=mp, err_OG=err_OG, err_BO=err_BO, err_BK=err_BK, err_BK_rxi=err_BK_rxi))
 
     # Frobenius diagonalization oracle for U14 at bolt, North pole, South pole (nt=1, m_phi=+1)
     eps = 1e-7

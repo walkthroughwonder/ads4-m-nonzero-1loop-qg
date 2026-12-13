@@ -1,7 +1,7 @@
 {
   "title": "Non-Axisymmetric (m_phi != 0) Full-Spacetime 2D (r, theta) One-Loop Quantum Gravity on Four-Dimensional Kerr-Newman-AdS4 and Flat Reissner-Nordstrom Black Holes",
   "upload_type": "software",
-  "description": "Standalone zero-finite-difference (ComplexDual) 14-component DeWitt-metric two-parameter covariant R_xi bosonic, 5-component analytic ghost, and 16-component Rarita-Schwinger spectral suite for arbitrary azimuthal quantum numbers m_phi on 4D Kerr-Newman-AdS4 and flat Reissner-Nordstrom black holes. Establishes: (1) exact simultaneous (b, s) bolt/North/South helicity diagonalization, 10-11 digit general-m algebraic/Bianchi/BRST oracles, and 12-13 digit SO(3) multiplet degeneracy; (2) zero-shared-code 12-digit 1D axial l=1 ODE validation, exact zero-free-parameter SU(2) rotational slope 12*pi*n*I_*/r_*^4 across four AdS4 radii and flat RN (12*pi), and 2D complex SU(2) -> U(1)_phi lifting crossover; (3) exact stationary m_phi = +/-1 Hawking-Reall Omega_H*L = 1 zero/negative mode on vacuum Kerr-AdS4 and a new strictly R_xi-invariant stationary (n_tau = 0, m_phi = +/-1) PT-breaking exceptional point at a_EP = 0.246182 (R^2 = 0.999857, Petermann K_P up to 8.07e5) on charged KN-AdS4; (4) smooth complex-CCMM unfolding of the real-slice 4D n_tau = 1 PT-EP with monotonic low-T_H repulsion; and (5) a non-axisymmetric 2D gravitino atlas contrasting the flat 1/2-BPS PSU(1,1|2) doublet against the CCMM SU(1,1|1) singlet and resolving the bulk-peaked 1/4-BPS chiral-primary resonance tower (m_phi = -3/2, -5/2) with complete Matsubara ladder and Hurwitz-zeta 0*ln T_H cancellation. Includes 5-gate verification harness (P7-00..P7-04), archived JSON datasets, 100% JSON-driven 300-DPI 4-panel figure, and 14-page LaTeX manuscript.",
+  "description": "Standalone zero-finite-difference (ComplexDual) 14-component unrotated DeWitt-metric two-parameter covariant R_xi bosonic, 5-component analytic ghost, and 16-component Rarita-Schwinger spectral suite for arbitrary azimuthal quantum numbers m_phi on 4D Kerr-Newman-AdS4 and flat Reissner-Nordstrom black holes. Establishes: (1) exact simultaneous (b, s) bolt/North/South helicity diagonalization, 10-11 digit general-m algebraic/Bianchi/non-commuting BRST oracles at both (1,1) and (0.4,2.5), and 12-13 digit SO(3) multiplet degeneracy; (2) zero-shared-code 12-digit 1D axial l=1 ODE validation, exact zero-free-parameter SU(2) rotational slope 12*pi*|n|*G_4*I_*/r_*^4 across four AdS4 radii and flat RN (12*pi), and 2D complex SU(2) -> U(1)_phi lifting crossover; (3) exact stationary l=1 m_phi = +/-1 SO(3,2) dipole-boost Hawking-Reall Omega_H*L = 1 zero/negative mode on vacuum Kerr-AdS4 and a new strictly R_xi-invariant stationary (n_tau = 0, m_phi = +/-1) PT-breaking exceptional point at a_EP = 0.246182 (R^2 = 0.999857, continuum quadrature+DeWitt-weighted covariant Petermann factor K_P^cov = 71.85 -> 1966.7 vs. 1.063 on static RN, covariant overlap 0.99724) on charged KN-AdS4; (4) smooth complex-CCMM unfolding of the real-slice 4D n_tau = 1 PT-EP with monotonic low-T_H repulsion; and (5) a non-axisymmetric 2D gravitino atlas contrasting the shift-invert converged flat 1/2-BPS PSU(1,1|2) doublet with linear first-order scaling 4*pi*|n_tau|/r_* (ratios 5/3 and 7/3) against the CCMM SU(1,1|1) singlet and resolving the bulk-peaked 1/4-BPS supercurrent/descendant resonance tower (m_phi = -3/2, -5/2) down to T_H = 1e-4 with complete Matsubara ladder and Hurwitz-zeta 0*ln T_H cancellation. Includes 5-gate verification harness (P7-00..P7-04) with raw-array assertions, archived JSON datasets, 100% JSON-driven 300-DPI 4-panel figure, and 16-page LaTeX manuscript.",
   "creators": [
     {
       "name": "Rosero, Edwin",
@@ -16,11 +16,11 @@
     "non-axisymmetric perturbations",
     "DeWitt supermetric",
     "R_xi gauge invariance",
-    "Hawking-Reall superradiance",
+    "Hawking-Reall bound",
     "PT-symmetry breaking",
     "exceptional points",
     "Rarita-Schwinger",
-    "chiral primary",
+    "1/4-BPS supercurrent",
     "Super-Schwarzian",
     "spectral methods"
   ],

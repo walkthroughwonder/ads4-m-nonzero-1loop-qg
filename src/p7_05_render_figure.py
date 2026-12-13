@@ -30,7 +30,7 @@ def render_figure():
     d1 = json.loads((data_dir / "gate_p7_01_su2_1d_and_lifting.json").read_text())
     d2 = json.loads((data_dir / "gate_p7_02_hawking_reall_and_stationary_ptep.json").read_text())
     d3 = json.loads((data_dir / "gate_p7_03_ccmm_unfolding_and_fermions.json").read_text())
-    d4 = json.loads((data_dir / "gate_p7_04_analytic_nheg_and_ledger.json").read_text())
+    _ = json.loads((data_dir / "gate_p7_04_analytic_nheg_and_ledger.json").read_text())
 
     plt.rcParams.update({
         "font.family": "serif",
@@ -56,7 +56,7 @@ def render_figure():
     c_purp  = "#6D28D9"
 
     # =========================================================================
-    # PANEL (a): SU(2) -> U(1)_phi Complex Rotational Lifting + 12*pi*I_*/r_*^4
+    # PANEL (a): SU(2) -> U(1)_phi Complex Rotational Lifting + 12*pi*G4*I_*/r_*^4
     # =========================================================================
     ax = axes[0, 0]
     lift = d1["subgate_c_rotational_lifting"]
@@ -86,21 +86,21 @@ def render_figure():
     ax.grid(True, ls=":", lw=0.6, alpha=0.5)
     ax.legend(loc="upper left", frameon=True, framealpha=0.92, fontsize=7.6)
 
-    # Inset: 12*pi*I_*/r_*^4 exact law across 4 AdS4 radii + Flat RN star
-    ax_in = ax.inset_axes([0.55, 0.16, 0.42, 0.37])
+    # Inset: 12*pi*G4*I_*/r_*^4 exact law across 4 AdS4 radii + Flat RN star (elevated above Re curve & right of diagonal)
+    ax_in = ax.inset_axes([0.58, 0.20, 0.39, 0.33])
     s_rows = d1["subgate_b_analytic_su2_slopes"]
     ads_rows = [r for r in s_rows if r["L_ads"] is not None]
     flat_row = [r for r in s_rows if r["L_ads"] is None][0]
     rp_fine = np.linspace(0.35, 1.30, 100)
     c_curve = (12.0 * math.pi / rp_fine) * (1.0 + 2.0 * rp_fine ** 2) / (1.0 + rp_fine ** 2)
-    ax_in.plot(rp_fine, c_curve, "-", color=c_navy, lw=1.3, label=r"$12\pi I_*/r_*^4$")
-    ax_in.plot([r["rp"] for r in ads_rows], [r["s_extrap"] for r in ads_rows], "o", color=c_red, ms=4.5, label=r"1D ODE ($\mathrm{AdS}_4$)")
-    ax_in.plot([flat_row["rp"]], [flat_row["s_extrap"]], "*", color=c_teal, ms=7.5, label=r"Flat ($12\pi$)")
-    ax_in.set_xlabel(r"$r_*$", fontsize=7.5, labelpad=1)
-    ax_in.set_ylabel(r"$c_{\mathrm{SU}(2)}$", fontsize=7.5, labelpad=1)
-    ax_in.tick_params(labelsize=6.8)
+    ax_in.plot(rp_fine, c_curve, "-", color=c_navy, lw=1.3, label=r"$12\pi G_4 I_*/r_*^4$")
+    ax_in.plot([r["rp"] for r in ads_rows], [r["s_extrap"] for r in ads_rows], "o", color=c_red, ms=4.4, label=r"1D ODE ($\mathrm{AdS}_4$)")
+    ax_in.plot([flat_row["rp"]], [flat_row["s_extrap"]], "*", color=c_teal, ms=7.2, label=r"Flat ($12\pi$)")
+    ax_in.set_xlabel(r"$r_*$", fontsize=7.2, labelpad=1)
+    ax_in.set_ylabel(r"$c_{\mathrm{SU}(2)}$", fontsize=7.2, labelpad=1)
+    ax_in.tick_params(labelsize=6.6)
     ax_in.grid(True, ls=":", lw=0.5, alpha=0.5)
-    ax_in.legend(loc="upper right", fontsize=6.2, frameon=True, framealpha=0.92)
+    ax_in.legend(loc="upper right", fontsize=6.0, frameon=True, framealpha=0.92)
 
     # =========================================================================
     # PANEL (b): Hawking-Reall OmH*L = 1 Mode & Charged Stationary m=+/-1 PT-EP
@@ -112,9 +112,8 @@ def render_figure():
 
     a_vac = np.array([r["a"] for r in vac_sw])
     l_vac = np.array([r["lam_re"] for r in vac_sw])
-    ax.plot(a_vac, l_vac, "o-", color=c_navy, ms=4.2, lw=1.6, label=r"Vacuum $q=0$ ($m_\phi=\pm 1$, $\mathrm{tr}=0$)")
+    ax.plot(a_vac, l_vac, "o-", color=c_navy, ms=4.2, lw=1.6, label=r"Vacuum $q=0$ ($\ell=1, m_\phi=\pm 1$, $\mathrm{tr}=0$)")
 
-    # Charged branches: split pre-EP (complex) and post-EP (real)
     a_c = np.array([r["a"] for r in chg_sw])
     l1_re = np.array([r["lam1_re"] for r in chg_sw])
     l1_im = np.array([abs(r["lam1_im"]) for r in chg_sw])
@@ -127,34 +126,44 @@ def render_figure():
     ax.plot(a_c[pre], l1_im[pre], "d--", color=c_amber, ms=4.0, lw=1.3, label=r"Charged $q=0.50$: $|\operatorname{Im}\lambda|$")
 
     ax.axhline(0.0, color="black", lw=0.8, ls="-", alpha=0.6)
-    ax.axvline(0.25, color=c_teal, lw=1.2, ls="--", alpha=0.85, label=r"Hawking--Reall $\Omega_H L=1$ ($a=0.25$)")
+    ax.axvline(0.25, color=c_teal, lw=1.2, ls="--", alpha=0.85, label=r"Hawking–Reall $\Omega_H L=1$ ($a=0.25$)")
     ax.axvline(ep_fit["a_EP"], color=c_purp, lw=1.1, ls=":", alpha=0.85,
                label=rf"Stationary $\mathcal{{PT}}$-EP ($a_{{\mathrm{{EP}}}}={ep_fit['a_EP']:.4f}$)")
 
-    ax.set_title(r"(b) Stationary $n_\tau=0, m_\phi=\pm 1$ Modes & $\mathcal{PT}$-EP", pad=8)
+    ax.set_title(r"(b) Stationary $n_\tau=0, m_\phi=\pm 1$ $\ell=1$ Modes & $\mathcal{PT}$-EP", pad=8)
     ax.set_xlabel(r"Spin parameter $a$ ($r_+=0.50, L=1$)")
     ax.set_ylabel(r"Eigenvalue $\lambda$")
-    ax.set_xlim(0.215, 0.282)
+    ax.set_xlim(0.215, 0.285)
     ax.set_ylim(-2.55, 1.15)
     ax.grid(True, ls=":", lw=0.6, alpha=0.5)
-    ax.legend(loc="lower left", frameon=True, framealpha=0.92, fontsize=7.2)
+    ax.legend(loc="lower left", frameon=True, framealpha=0.92, fontsize=7.0)
 
-    # Inset: linear (lam1 - lam2)^2 vs (a - a_EP)
-    ax_in2 = ax.inset_axes([0.59, 0.61, 0.38, 0.35])
+    # Inset: linear (lam1 - lam2)^2 vs (a - a_EP) placed cleanly right of a=0.25 with RIGHT y-axis!
+    ax_in2 = ax.inset_axes([0.56, 0.66, 0.34, 0.30])
     ep_pts = [r for r in chg_sw if 0.242 <= r["a"] <= 0.250]
     aa = np.array([r["a"] for r in ep_pts])
     dl2 = np.array([r["dlam_sq_real"] for r in ep_pts])
     a_line = np.linspace(aa.min(), aa.max(), 50)
     ax_in2.plot(a_line, ep_fit["slope_dlam2_da"] * (a_line - ep_fit["a_EP"]), "-", color=c_purp, lw=1.2)
-    ax_in2.plot(aa, dl2, "o", color=c_red, ms=3.8)
+    ax_in2.plot(aa, dl2, "o", color=c_red, ms=3.5)
     ax_in2.axhline(0.0, color="k", lw=0.5, alpha=0.5)
     ax_in2.axvline(ep_fit["a_EP"], color=c_purp, lw=0.7, ls=":")
     ax_in2.set_xticks([0.244, 0.247, 0.250])
-    ax_in2.set_xlabel(r"$a$", fontsize=7.2, labelpad=1)
-    ax_in2.set_ylabel(r"$(\lambda_1-\lambda_2)^2$", fontsize=7.0, labelpad=0)
-    ax_in2.tick_params(labelsize=6.4)
-    ax_in2.text(0.05, 0.74, rf"$R^2={ep_fit['R2']:.4f}$" + "\n" + rf"$K_P^{{\max}}={fmt_sci_tex(ep_fit['max_petermann_K'],1)}$",
-                transform=ax_in2.transAxes, fontsize=6.4, bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="0.7", alpha=0.92))
+    ax_in2.yaxis.tick_right()
+    ax_in2.yaxis.set_label_position("right")
+    ax_in2.set_xlabel(r"$a$", fontsize=7.0, labelpad=1)
+    ax_in2.set_ylabel(r"$(\lambda_1-\lambda_2)^2$", fontsize=6.8, labelpad=2)
+    ax_in2.tick_params(labelsize=6.2)
+    kp_m = ep_fit["max_petermann_K_cov"]
+    ov_m = ep_fit["max_mode_overlap_cov"]
+    ax_in2.text(
+        0.04, 0.64,
+        rf"$R^2={ep_fit['R2']:.4f}$" + "\n"
+        + rf"$K_P^{{\mathrm{{cov}}}}={fmt_sci_tex(kp_m,1)}$" + "\n"
+        + rf"$|\langle\Phi_1,\Phi_2\rangle|={ov_m:.4f}$",
+        transform=ax_in2.transAxes, fontsize=5.8,
+        bbox=dict(boxstyle="round,pad=0.18", fc="white", ec="0.7", alpha=0.92),
+    )
 
     # =========================================================================
     # PANEL (c): Complex-CCMM Analytic Unfolding of the 4D n_tau=1 PT-EP
@@ -170,7 +179,6 @@ def render_figure():
             label=rf"Unfolded branch $A$ ($s=1: {lA_re[-1]:.2f}{lA_im[-1]:+.2f}\mathrm{{i}}$)")
     ax.plot(lB_re, lB_im, "s-", color=c_red, ms=5.0, lw=1.8,
             label=rf"Unfolded branch $B$ ($s=1: {lB_re[-1]:.2f}{lB_im[-1]:+.2f}\mathrm{{i}}$)")
-    # Highlight start (s=0 real PT-broken) and end (s=1 complex CCMM)
     ax.plot([lA_re[0], lB_re[0]], [lA_im[0], lB_im[0]], "k:", lw=1.1, alpha=0.7)
     ax.annotate(r"$s=0$ (real $\mathcal{PT}$-broken)", xy=(lB_re[0], lB_im[0]), xytext=(lB_re[0] - 1.25, lB_im[0] + 0.14),
                 fontsize=7.6, arrowprops=dict(arrowstyle="->", lw=0.8, color="0.3"))
@@ -188,7 +196,6 @@ def render_figure():
     ax.grid(True, ls=":", lw=0.6, alpha=0.5)
     ax.legend(loc="lower left", frameon=True, framealpha=0.92, fontsize=7.2)
 
-    # Inset: U(1)_R zero mode crossing bilinear-norm null surface (strictly right of s=0)
     ax_in3 = ax.inset_axes([0.62, 0.57, 0.35, 0.38])
     ax_in3.plot(s_arr, u1_re * 1e3, "o-", color=c_teal, ms=3.8, lw=1.4, label=r"$\operatorname{Re}\lambda_{\mathrm{U}(1)_R}$")
     ax_in3.plot(s_arr, u1_im * 1e3, "^--", color=c_amber, ms=3.2, lw=1.1, label=r"$\operatorname{Im}\lambda_{\mathrm{U}(1)_R}$")
@@ -200,20 +207,27 @@ def render_figure():
     ax_in3.legend(loc="upper left", fontsize=6.0, frameon=True, framealpha=0.92)
 
     # =========================================================================
-    # PANEL (d): Non-Axisymmetric 2D Gravitino Atlas (Chiral-Primary + Doublet)
+    # PANEL (d): Non-Axisymmetric 2D Gravitino Atlas (Bulk 1/4-BPS + Flat RN)
     # =========================================================================
     ax = axes[1, 1]
-    cp_sw = d3["subgate_c_chiral_primary_tower"]["spin_sweep_real_T1e3"]
-    a_cp = np.array([r["a"] for r in cp_sw])
-    re_cp = np.array([r["lam_re"] for r in cp_sw])
-    im_cp = np.array([r["lam_im"] for r in cp_sw])
-    abs_cp = np.array([r["abs_lam"] for r in cp_sw])
+    cp_sw = d3["subgate_c_bulk_bps_tower"]["spin_sweep_real_T1e3"]
+    gt_pts = [r for r in cp_sw if r["is_gamma_traceless"]]
+    ng_pts = [r for r in cp_sw if not r["is_gamma_traceless"]]
 
-    ax.plot(a_cp, re_cp, "o-", color=c_navy, ms=5.0, lw=1.7, label=r"Bulk chiral-primary $m_\phi=-\frac{3}{2}$: $\operatorname{Re}\lambda$")
-    ax.plot(a_cp, abs_cp, "s--", color=c_teal, ms=4.2, lw=1.3, label=r"Bulk chiral-primary $m_\phi=-\frac{3}{2}$: $|\lambda|$")
-    ax.plot(a_cp, im_cp, "^:", color=c_amber, ms=4.0, lw=1.1, label=r"$\operatorname{Im}\lambda$ ($O(T_H)$ thermal shift)")
+    a_gt = np.array([r["a"] for r in gt_pts])
+    re_gt = np.array([r["lam_re"] for r in gt_pts])
+    im_gt = np.array([r["lam_im"] for r in gt_pts])
+    abs_gt = np.array([r["abs_lam"] for r in gt_pts])
+    a_ng = np.array([r["a"] for r in ng_pts])
+    re_ng = np.array([r["lam_re"] for r in ng_pts])
 
-    # Overlay CCMM m=+1/2 singlet & bulk-resolved gapped controls at a = 0.25
+    ax.plot(a_gt, re_gt, "o-", color=c_navy, ms=5.0, lw=1.7, label=r"Bulk $\frac{1}{4}$-BPS $m_\phi=-\frac{3}{2}$: $\operatorname{Re}\lambda$ ($\gamma\cdot\psi\approx 0$)")
+    ax.plot(a_gt, abs_gt, "s--", color=c_teal, ms=4.2, lw=1.3, label=r"Bulk $\frac{1}{4}$-BPS $m_\phi=-\frac{3}{2}$: $|\lambda|$")
+    ax.plot(a_gt, im_gt, "^:", color=c_amber, ms=4.0, lw=1.1, label=r"$\operatorname{Im}\lambda$ ($O(T_H)$ thermal shift)")
+    if len(a_ng) > 0:
+        ax.plot(a_ng, re_ng, "o", mfc="white", mec=c_slate, ms=5.4, mew=1.3,
+                label=r"Low-spin spin-$\frac{1}{2}$ gapped ($\mathrm{gtr}>0.5$)")
+
     sing = d3["subgate_b_gravitino_atlas"]["ccmm_quarter_bps_singlet"]
     gaps = d3["subgate_b_gravitino_atlas"]["ccmm_gapped_controls"]
     ax.plot([0.25], [sing["abs_lam"]], "*", color=c_red, ms=9.5, zorder=5,
@@ -229,29 +243,39 @@ def render_figure():
     ax.set_title(r"(d) Non-Axisymmetric 2D Gravitino Atlas ($T_H=10^{-3}$)", pad=8)
     ax.set_xlabel(r"Spin parameter $a$ ($\Omega_H L=\Phi_e=1$ at $a=0.25$)")
     ax.set_ylabel(r"Gravitino eigenvalue $\lambda, |\lambda|$")
-    ax.set_xlim(0.035, 0.42)
+    ax.set_xlim(0.035, 0.435)
     ax.set_ylim(-0.26, 1.08)
     ax.grid(True, ls=":", lw=0.6, alpha=0.5)
-    ax.legend(loc="lower left", frameon=True, framealpha=0.92, fontsize=6.7)
+    ax.legend(loc="lower left", frameon=True, framealpha=0.92, fontsize=6.4)
 
-    # Inset: Flat 1/2-BPS RN PSU(1,1|2) exact m=+-1/2 doublet vs n_tau=5/2 sqrt(3) ratio (strictly right of a=0.25!)
-    ax_in4 = ax.inset_axes([0.69, 0.44, 0.28, 0.44])
+    # Inset: Flat 1/2-BPS RN PSU(1,1|2) exact linear 4*pi*n/r_* scaling (3/2, 5/2, 7/2 -> 5/3 & 7/3!)
+    ax_in4 = ax.inset_axes([0.66, 0.43, 0.31, 0.45])
     fl = d3["subgate_b_gravitino_atlas"]["flat_half_bps_doublet"][-1]
-    bars = [fl["n32_mp12"]["abs_lam_over_T"], fl["n32_mm12"]["abs_lam_over_T"], fl["n52_mp12"]["abs_lam_over_T"]]
-    x_pos = [0, 1, 2]
-    ax_in4.bar(x_pos, bars, width=0.55, color=[c_navy, c_teal, c_purp], edgecolor="black", lw=0.6)
+    bars = [
+        fl["n32_mp12"]["abs_lam_over_T"],
+        fl["n32_mm12"]["abs_lam_over_T"],
+        fl["n52_mp12"]["abs_lam_over_T"],
+        fl["n72_mp12"]["abs_lam_over_T"],
+    ]
+    x_pos = [0, 1, 2, 3]
+    ax_in4.bar(x_pos, bars, width=0.58, color=[c_navy, c_teal, c_purp, c_amber], edgecolor="black", lw=0.6)
     ax_in4.set_xticks(x_pos)
-    ax_in4.set_xticklabels([r"$\frac{3}{2},+\frac{1}{2}$", r"$\frac{3}{2},-\frac{1}{2}$", r"$\frac{5}{2},+\frac{1}{2}$"], fontsize=6.2)
+    ax_in4.set_xticklabels([r"$\frac{3}{2},+$", r"$\frac{3}{2},-$", r"$\frac{5}{2},+$", r"$\frac{7}{2},+$"], fontsize=6.0)
     ax_in4.set_ylabel(r"$|\lambda|/T_H$", fontsize=6.8, labelpad=1)
-    ax_in4.set_ylim(0, max(bars) * 1.24)
-    ax_in4.set_title(r"Flat $\frac{1}{2}$-BPS $\mathrm{PSU}(1,1|2)$", fontsize=6.8, pad=3)
-    ax_in4.tick_params(labelsize=6.3)
-    ax_in4.text(0.04, 0.80, rf"$\lambda_{{5/2}}/\lambda_{{3/2}}={fl['ratio_n52_to_n32']:.3f}\approx\sqrt{{3}}$",
-                transform=ax_in4.transAxes, fontsize=5.8, bbox=dict(boxstyle="round,pad=0.16", fc="white", ec="0.7", alpha=0.92))
+    ax_in4.set_ylim(0, max(bars) * 1.28)
+    ax_in4.set_title(r"Flat $\frac{1}{2}$-BPS $4\pi |n_\tau|/r_*$", fontsize=6.7, pad=3)
+    ax_in4.tick_params(labelsize=6.1)
+    ax_in4.text(
+        0.04, 0.72,
+        rf"$\lambda_{{5/2}}/\lambda_{{3/2}}={fl['ratio_n52_to_n32']:.3f}\approx\frac{{5}}{{3}}$" + "\n"
+        + rf"$\lambda_{{7/2}}/\lambda_{{3/2}}={fl['ratio_n72_to_n32']:.3f}\approx\frac{{7}}{{3}}$",
+        transform=ax_in4.transAxes, fontsize=5.6,
+        bbox=dict(boxstyle="round,pad=0.16", fc="white", ec="0.7", alpha=0.92),
+    )
 
     fig.suptitle(
-        r"Paper VII: Non-Axisymmetric ($m_\phi\neq 0$) 4D One-Loop QG — $\mathrm{SU}(2)$ Lifting, Hawking–Reall $\mathcal{PT}$-EP, CCMM Unfolding & Chiral Gravitinos",
-        fontsize=10.0, fontweight="bold", y=0.975,
+        r"Paper VII: Non-Axisymmetric ($m_\phi\neq 0$) 4D One-Loop QG — $\mathrm{SU}(2)$ Lifting, Hawking–Reall $\mathcal{PT}$-EP, CCMM Unfolding & $\frac{1}{4}$-BPS Gravitinos",
+        fontsize=9.8, fontweight="bold", y=0.975,
     )
 
     out_png = root_dir / "paper" / "fig_p7_4d_m_nonzero_qg.png"

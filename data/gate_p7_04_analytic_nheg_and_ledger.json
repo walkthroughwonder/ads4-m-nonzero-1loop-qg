@@ -67,7 +67,7 @@
         "bps_margin": "1 (strictly gapped at OmH=Phi=1)"
       },
       {
-        "field": "SO(3,2) descendant (|m|=1)",
+        "field": "SO(3,2) center-of-mass dipole boost (l=1, |m|=1)",
         "Q_R": 0,
         "Delta_min": "1",
         "J": "1",
@@ -88,7 +88,7 @@
         "bps_margin": "SU(1,1|1) zero mode (missing n=+1/2 => -1 ln T_H)"
       },
       {
-        "field": "Gravitino chiral primary (m=-3/2,-5/2,...)",
+        "field": "Gravitino 1/4-BPS supercurrent/descendant (m=-3/2,-5/2,...)",
         "Q_R": -1,
         "Delta_min": "|m| + 1",
         "J": "|m|",
@@ -100,11 +100,11 @@
     "p7_01_max_extrap_rel_err": 0.00025429384054258665,
     "p7_01_1d_vs_2d_max_rel": 4.262180261406859e-12,
     "p7_02_vac_rxi_spread": 8.087120259568057e-06,
-    "p7_02_chg_a_EP": 0.24618186523650926,
-    "p7_02_chg_R2": 0.9998565418193612,
-    "p7_03_ccmm_unfolded_sep": 2.4089089126722656,
-    "p7_03_flat_doublet_diff": 1.234532996582224e-10,
-    "p7_03_cp_m32_r_peak": 0.5738666159155905
+    "p7_02_chg_a_EP": 0.24618186523650032,
+    "p7_02_chg_R2": 0.9998565418185917,
+    "p7_03_ccmm_unfolded_sep": 2.4089089126599172,
+    "p7_03_flat_doublet_diff": 3.465952967674105e-08,
+    "p7_03_bps_m32_r_peak": 0.5738666159155905
   },
   "unified_papers_1_to_7_ledger": [
     {
@@ -159,9 +159,9 @@
       "paper": "Paper VII",
       "background": "4D KN-AdS4 & Flat RN (m != 0)",
       "symmetry": "SO(3) -> U(1)_phi; PSU(1,1|2) vs SU(1,1|1)",
-      "lnT_coeff": "3/2 ln T -> 1/2 ln T + ln(OmH/2pi); CP tower 0 ln T",
+      "lnT_coeff": "3/2 ln T -> 1/2 ln T + ln(OmH/2pi); bulk BPS tower 0 ln T",
       "pt_ep": "New stationary n_tau=0, m=+/-1 PT-EP + CCMM unfolding of n_tau=1 PT-EP",
-      "key_result": "12*pi*I*/r^4 SU(2) law, Hawking-Reall OmH*L=1 zero/neg mode, bulk chiral-primary gravitino tower"
+      "key_result": "12*pi*G4*I*/r^4 SU(2) law, l=1 SO(3,2) Hawking-Reall mode, bulk 1/4-BPS supercurrent gravitino tower"
     }
   ]
 }

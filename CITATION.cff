@@ -7,6 +7,8 @@ authors:
     given-names: Edwin
 license: MIT
 version: "1.0.0"
+doi: "10.5281/zenodo.25169477"
+repository-code: "https://github.com/walkthroughwonder/ads4-m-nonzero-1loop-qg"
 date-released: "2026-12-13"
 keywords:
   - quantum gravity

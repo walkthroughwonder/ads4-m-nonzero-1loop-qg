@@ -1,7 +1,10 @@
 # Paper VII: Non-Axisymmetric ($m_\phi \neq 0$) Full-Spacetime 2D $(r,\theta)$ One-Loop Quantum Gravity on Four-Dimensional Kerr–Newman–$\mathrm{AdS}_4$ and Flat Reissner–Nordström Black Holes
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25169477.svg)](https://doi.org/10.5281/zenodo.25169477)
+
 **Author:** Edwin Rosero (Independent Researcher; computational architecture, symbolic/numerical implementation, verification, and manuscript preparation assisted by Google Gemini)  
-**Release Status:** Local `v1.0.0` Round-2 audited release candidate (GitHub push and Zenodo DOI held pending Round-2 independent sign-off)  
+**Zenodo Archive (`v1.0.0`):** [`10.5281/zenodo.25169477`](https://doi.org/10.5281/zenodo.25169477) (Concept DOI: [`10.5281/zenodo.25169476`](https://doi.org/10.5281/zenodo.25169476))  
+**GitHub Repository:** [walkthroughwonder/ads4-m-nonzero-1loop-qg](https://github.com/walkthroughwonder/ads4-m-nonzero-1loop-qg)  
 **Companion Papers:**
 - **Paper I (4D Vacuum Kerr & Kerr–$\mathrm{AdS}_4$):** Zenodo DOI [`10.5281/zenodo.24717016`](https://doi.org/10.5281/zenodo.24717016)
 - **Paper II (4D Coupled KN–$\mathrm{AdS}_4$):** Zenodo DOI [`10.5281/zenodo.24738198`](https://doi.org/10.5281/zenodo.24738198)

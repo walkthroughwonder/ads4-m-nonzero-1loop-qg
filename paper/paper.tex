@@ -1,0 +1,435 @@
+\ifx\XeTeXversion\undefined\pdfoutput=1\fi
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.80in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=teal!65!black,urlcolor=blue!55!black]{hyperref}
+\usepackage{caption}
+\usepackage{cite}
+\usepackage{placeins}
+
+\captionsetup{font=small,labelfont=bf,margin=4pt}
+\emergencystretch=2em
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\AdS}{\mathrm{AdS}}
+\newcommand{\PT}{\mathcal{PT}}
+\newcommand{\Ophys}{\mathcal{O}_{\mathrm{phys}}}
+\newcommand{\Odec}{\mathcal{O}_{\mathrm{dec}}}
+\newcommand{\Ocov}{\mathcal{O}_{\mathrm{cov}}}
+\newcommand{\Kcov}{\mathcal{K}_{\mathrm{cov}}}
+\newcommand{\Bcov}{\mathcal{B}_{\mathrm{cov}}}
+\newcommand{\Bdec}{\mathcal{B}_{\mathrm{dec}}}
+\newcommand{\Glift}{\mathcal{G}_{\mathrm{lift}}}
+\newcommand{\Gtilde}{\widetilde{\mathcal{G}}}
+\newcommand{\GDW}{\mathcal{G}_{\mathrm{DW}}}
+\newcommand{\Drs}{\mathcal{D}_{3/2}}
+\newcommand{\code}[1]{{\normalfont\nolinkurl{#1}}}
+
+\title{\vspace{-1.2cm}\bfseries Non-Axisymmetric ($m_\phi \neq 0$) Full-Spacetime 2D $(r,\theta)$ One-Loop Quantum Gravity on Four-Dimensional Kerr--Newman--$\AdS_4$ and Flat Reissner--Nordstr\"om Black Holes\\[4pt]
+\large Exact $\mathrm{SO}(3)$ Degeneracy, Universal $12\pi I_*/r_*^4$ $\mathrm{SU}(2)\to\mathrm{U}(1)_\phi$ Rotational Lifting, Stationary $m_\phi=\pm 1$ Hawking--Reall $\PT$-Breaking Exceptional Points, Complex-CCMM Unfolding, and Bulk Chiral-Primary Gravitino Resonances}
+
+\author{Edwin Rosero\thanks{Independent Researcher. Computational architecture, symbolic/numerical implementation, and verification assisted by Google Gemini. Companion papers in this series: Paper~I (\href{https://doi.org/10.5281/zenodo.24717016}{10.5281/zenodo.24717016}), Paper~II (\href{https://doi.org/10.5281/zenodo.24738198}{10.5281/zenodo.24738198}), Paper~III (\href{https://doi.org/10.5281/zenodo.24760109}{10.5281/zenodo.24760109}), Paper~IV (\href{https://doi.org/10.5281/zenodo.25087061}{10.5281/zenodo.25087061}), Paper~V (\href{https://doi.org/10.5281/zenodo.25145410}{10.5281/zenodo.25145410}), and Paper~VI (\href{https://doi.org/10.5281/zenodo.25143345}{10.5281/zenodo.25143345}).}}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+All previous full-spacetime two-dimensional $(r,\theta)$ one-loop quantum gravity studies in Papers~I--VI~\cite{Rosero2026Paper1,Rosero2026Paper2,Rosero2026Paper3,Rosero2026Paper4,Rosero2026Paper5,Rosero2026Paper6} restricted the bosonic fluctuations to the axisymmetric sector $m_\phi = 0$ and the four-dimensional gravitino to the aligned supersymmetric sector $m_\phi = +\frac{1}{2}$. Breaking axisymmetry to arbitrary azimuthal quantum numbers $m_\phi \in \mathbb{Z}$ (bosons) and $m_\phi \in \mathbb{Z} + \frac{1}{2}$ (gravitinos) unlocks four fundamental regimes invisible at $m_\phi = 0$: the full $\mathrm{SO}(3)$ rotational multiplet and its $\mathrm{SU}(2) \to \mathrm{U}(1)_\phi$ crossover under spin, the stationary Hawking--Reall superradiant instability threshold $\Omega_H L = 1$, the global complexified fate of four-dimensional $\PT$-breaking exceptional points, and the non-axisymmetric $\mathrm{PSU}(1,1|2)$ versus $\mathrm{SU}(1,1|1)$ and bulk chiral-primary gravitino spectrum. Constructing a standalone, zero-finite-difference (\code{ComplexDual}), cancellation-free 14-component bosonic + 5-component analytic ghost + 16-component Rarita--Schwinger spectral suite using exact simultaneous bolt/North/South helicity diagonalization ($U_{14}^{-1}U_{14} = I$ to $1.01\times 10^{-17}$) and a five-gate verification harness (Gates~P7-00--P7-04), we obtain five principal results:
+\begin{enumerate}
+  \item \textbf{General-$(n_\tau, m_\phi)$ DeWitt $R_\xi$ Oracles and 12--13 Digit $\mathrm{SO}(3)$ Multiplet Degeneracy (Gate~P7-00):} Exact 2D algebraic gauge, Bianchi, and BRST intertwining identities hold to $2.13\times 10^{-11}$--$1.18\times 10^{-10}$ across $(n_\tau, m_\phi) \in \{(0,0), (0,+1), (1,+1), (0,+2)\}$ on rotating charged backgrounds, while static RN--$\AdS_4$ reproduces exact $\mathrm{SO}(3)$ multiplet degeneracy across $m_\phi \in \{-1, 0, +1\}$ to $2.96\times 10^{-12}$ ($T_H = 0.05$) and $1.87\times 10^{-12}$ relative spread ($T_H = 10^{-3}$), and across $\ell = 2$, $m_\phi \in \{-2, 0, +1, +2\}$ to $2.12\times 10^{-13}$.
+  \item \textbf{Zero-Shared-Code 12-Digit 1D Validation, Universal $12\pi I_*/r_*^4$ $\mathrm{SU}(2)$ Law, and $\mathrm{SU}(2)\to\mathrm{U}(1)_\phi$ Complex Lifting (Gate~P7-01):} A completely independent 3-component axial $\ell = 1$ radial ODE solver (zero imports from the 2D core) matches the full 2D $m_\phi \in \{-1, 0, +1\}$ PDE to $2.22\times 10^{-12}$ ($T_H = 3\times 10^{-3}$) and $4.26\times 10^{-12}$ ($T_H = 10^{-3}$). From the near-horizon $\AdS_2 \times S^2$ action and classical moment of inertia $I_* = r_*^3(1+2r_*^2/L^2)/(1+r_*^2/L^2)$, we derive the zero-free-parameter rotational slope $\lim_{T_H\to 0}\lambda_{\mathrm{SU}(2)}^{(n)}/T_H = 12\pi n I_*/r_*^4$ (with vanishing photon mixing $a_{\mathrm{frac}} \to 0$ and positive DeWitt norm), verified to $0.020\%$--$0.025\%$ across four $\AdS_4$ radii ($r_* \in \{0.40, 0.50, 0.80, 1.20\}$) and asymptotically flat RN ($L=\infty, r_*=1 \implies 12\pi = 37.699112$). Turning on spin $a \in [0, 0.05]$ ($T_H = 10^{-3}$) lifts $m_\phi = \pm 1$ cleanly via $\lambda_{1,\pm 1}(T_H,\Omega_H) = c_{\mathrm{SU}(2)}(T_H \mp \frac{\ii}{2\pi}\Omega_H) + O(\Omega_H^2)$ ($0.100\%$ imaginary match at $a=0.001$, conjugate pairing $\le 2.48\times 10^{-13}$, 5-corner $(\xi_g,\xi_A)\in[0.4,2.5]^2$ spread $3.62\times 10^{-5}$), realizing the smooth one-loop crossover $\frac{3}{2}\ln T_H \to \frac{1}{2}\ln T_H + \ln(\Omega_H/2\pi)$ while keeping $m_\phi = 0$ locked at $O(T_H)$.
+  \item \textbf{Stationary $m_\phi=\pm 1$ Hawking--Reall $\Omega_H L = 1$ Zero/Negative Mode and Charged Stationary $\PT$-Breaking Exceptional Point (Gate~P7-02):} On vacuum Kerr--$\AdS_4$ ($q=0, n_\tau=0, m_\phi=\pm 1$), a pure-graviton ($a_{\mathrm{frac}} < 10^{-18}$), traceless ($\mathrm{tr}_{\mathrm{frac}} < 10^{-19}$), positive-DeWitt-norm, normalizable ($O(r^{-3.08})$) mode crosses strictly through zero at the exact Hawking--Reall bound $\Omega_H L = 1$ ($a = r_+^2 = 0.25$: $\lambda = +4.87\times 10^{-9}$; $r_+ = 0.80, a = 0.64$: $+6.86\times 10^{-5}$) and turns negative for $\Omega_H L > 1$ ($a=0.27$: $\lambda = -0.3602151$, 5-corner $R_\xi$ spread $8.09\times 10^{-6}$, exact analytic ghost gap $\Kcov \ge +2.4595$). Turning on charge ($q = 0.50, r_+ = 0.50$) reveals a \textbf{new, strictly $R_\xi$-invariant, purely stationary ($n_\tau=0, m_\phi=\pm 1$) $\PT$-breaking exceptional point} at $a_{\mathrm{EP}} = 0.246182$ ($\Omega_H L = 0.99073 < 1$) immediately preceding the Hawking--Reall bound, exhibiting exact square-root monodromy $(\lambda_1-\lambda_2)^2 = 247.96(a-a_{\mathrm{EP}})$ ($R^2 = 0.999857$), a diverging biorthogonal Petermann factor ($K_P = 6.92\times 10^3 \to 8.07\times 10^5$), and 5-corner $R_\xi$ spreads $1.13\times 10^{-5}$--$2.81\times 10^{-5}$ on both the pre-EP complex pair and the post-EP negative ($-0.989318$) + exact Hawking--Reall zero ($+4.01\times 10^{-7}$) pair at $a = 0.25$.
+  \item \textbf{Complex-CCMM Analytic Unfolding of the 4D $n_\tau=1$ $\PT$-EP (Gate~P7-03A):} Analytically continuing the genuine real KN--$\AdS_4$ $\PT$-broken conjugate pair ($q=0.625, T_H=0.00522, \lambda = -2.00847 \pm 0.84157\ii$) smoothly onto the complexified finite-$T_H$ supersymmetric CCMM saddle unfolds the Jordan branch point into two widely separated simple $O(1)$ modes ($\lambda_A = -1.21190 - 0.16443\ii$, $\lambda_B = -3.54170 + 0.44785\ii$, $|\lambda_A-\lambda_B|=2.4089$, 5-corner $R_\xi$ relative spreads $3.81\times 10^{-5}$ and $4.59\times 10^{-6}$) while the $\mathrm{U}(1)_R$ zero mode crosses smoothly across the bilinear-norm null surface from $-0.006368$ to $+0.003142 - 0.000341\ii$ (5-corner absolute spread $1.02\times 10^{-5}$). Lowering $T_H \to 10^{-3}$ along the CCMM saddle drives monotonic branch repulsion ($|\lambda_A - \lambda_B| = 2.4089 \to 7.8745$) with $\operatorname{Im}\lambda \to 0$, showing no $\PT$-EP intersects the supersymmetric trajectory.
+  \item \textbf{Non-Axisymmetric 2D Gravitino Atlas and 1/4-BPS Bulk Chiral-Primary Resonance Tower (Gates~P7-03B/C, P7-04):} With standardized unsquared $\gamma$-trace ratio $\mathrm{gtr} = \|\gamma\cdot\tilde{\psi}\|/(2\|\tilde{\psi}\|)$, flat 1/2-BPS static RN realizes an exact $\mathrm{PSU}(1,1|2)$ $\mathrm{SU}(2)$ doublet across $m_\phi = \pm\frac{1}{2}$ ($18.2049\,T_H$, relative diff $1.23\times 10^{-10}$, $\lambda_{5/2}/\lambda_{3/2} = 1.7338 \approx \sqrt{3}$), whereas 1/4-BPS complex CCMM collapses to a unique horizon-localized ($r_{\mathrm{peak}} = 0.5008$) $\mathrm{SU}(1,1|1)$ singlet at $m_\phi = +\frac{1}{2}$ ($7.7205\,T_H, \mathrm{gtr} = 3.01\times 10^{-5}$) with bulk-resolved $O(1)$ gapped controls at $m_\phi = -\frac{1}{2}$ ($0.724$) and $+\frac{3}{2}$ ($0.954$). Simultaneously, $m_\phi = -\frac{3}{2}, -\frac{5}{2}$ host a \textbf{bulk-peaked} ($r_{\mathrm{peak}} = 0.574$--$0.674$, angular $\psi_{2,3}$-dominated) \textbf{1/4-BPS chiral-primary resonance tower} saturating the 3D $\mathcal{N}=2$ SCFT bound $\Delta - J - |Q_R| = (|m|+1) - |m| - 1 = 0$ at $\Omega_H L = \Phi_e = 1$, whose real part crosses zero linearly at $a = 0.25$ while retaining \emph{all} Matsubara modes $n_\tau \in \mathbb{Z} + \frac{1}{2}$ (Hurwitz sum $\zeta_H(0,\frac{1}{2}+\delta) + \zeta_H(0,\frac{1}{2}-\delta) = 0 \implies 0\cdot\ln T_H$, pure $O(1)$ superconformal-index letter).
+\end{enumerate}
+\end{abstract}
+
+\tableofcontents
+\vspace{0.5em}
+\hrule
+\vspace{0.8em}
+
+% ==============================================================================
+\section{Introduction: Beyond the Axisymmetric Sector}
+\label{sec:intro}
+% ==============================================================================
+Precision one-loop path integrals around near-extremal and near-BPS black holes have transformed the understanding of low-temperature quantum black hole thermodynamics, revealing universal logarithmic temperature corrections governed by near-horizon (Super-)Schwarzian modes~\cite{IliesiuTuriaci2021,HeydemanIliesiuTuriaciZhao2022,IliesiuMurthyTuriaci2025,RakicRangamaniTuriaci2024,KapecShetaStromingerToldo2024,KolanowskiMarolfRakicRangamaniTuriaci2025} and their microscopic reconciliation with superconformal indices on complexified finite-temperature saddles~\cite{CaboBizetCassaniMartelliMurthy2019,CassaniPapini2019}. Papers~I--VI of this series~\cite{Rosero2026Paper1,Rosero2026Paper2,Rosero2026Paper3,Rosero2026Paper4,Rosero2026Paper5,Rosero2026Paper6} established a zero-finite-difference full-spacetime 2D $(r,\theta)$ spectral framework with exact DeWitt-supermetric multi-parameter covariant $R_\xi$ gauge invariance across four-dimensional Kerr, Kerr--Newman--$\AdS_4$ (KN--$\AdS_4$), five-dimensional minimal CCLP, and five-dimensional 3-charge STU $\AdS_5$ black holes.
+
+Throughout Papers~I--VI, however, every bosonic calculation was restricted to the axisymmetric sector $m_\phi = 0$, and the 4D gravitino spectrum was evaluated solely in the aligned supersymmetric azimuthal sector $m_\phi = +\frac{1}{2}$. Lifting the axisymmetric restriction to arbitrary azimuthal quantum numbers $m_\phi \in \mathbb{Z}$ (bosons) and $m_\phi \in \mathbb{Z} + \frac{1}{2}$ (gravitinos) opens four major physical questions that cannot even be formulated at $m_\phi = 0$:
+\begin{enumerate}
+  \item \textbf{Rotational $\mathrm{SU}(2) \to \mathrm{U}(1)_\phi$ Crossover:} Static extremal Reissner--Nordstr\"om (RN and RN--$\AdS_4$) possesses an unbroken $\mathrm{SO}(3)$ isometry contributing three $\ell = 1$ rotational zero modes ($m_\phi \in \{-1, 0, +1\}$, $+\frac{3}{2}\ln T_H$ in the canonical ensemble~\cite{IliesiuTuriaci2021,KolanowskiMarolfRakicRangamaniTuriaci2025}), whereas rotating Kerr--Newman retains only the axisymmetric $\mathrm{U}(1)_\phi$ mode ($m_\phi = 0$, $+\frac{1}{2}\ln T_H$). What is the exact zero-free-parameter full-spacetime eigenvalue slope of the $\mathrm{SU}(2)$ triplet at $a = 0$, and how do the $m_\phi = \pm 1$ modes lift continuously in the complex eigenvalue plane as spin $\Omega_H$ turns on?
+  \item \textbf{Stationary $m_\phi = \pm 1$ Superradiant Threshold $\Omega_H L = 1$:} Small rotating $\AdS_4$ black holes with $\Omega_H L > 1$ are classically unstable to non-axisymmetric superradiance~\cite{HawkingReall2000,CardosoDias2004,CardosoDiasYoshida2006}, branching into single-Killing-vector black resonators~\cite{DiasSantosWay2015}. Does the exact Euclidean DeWitt-covariant $R_\xi$ one-loop operator exhibit a genuine, traceless, positive-DeWitt-norm, gauge-invariant stationary ($n_\tau = 0, m_\phi = \pm 1$) zero crossing precisely at $\Omega_H L = 1$ and a negative mode for $\Omega_H L > 1$? And what happens when electric charge ($q \neq 0$) couples graviton and photon fluctuations across $\Omega_H L = 1$?
+  \item \textbf{Complexified Supersymmetric Fate of 4D $\PT$-EPs:} Paper~V~\cite{Rosero2026Paper5} proved that 4D charged KN--$\AdS_4$ hosts a genuine, $R_\xi$-invariant $n_\tau = 1, m_\phi = 0$ $\PT$-breaking exceptional point~\cite{Bender2007,Heiss2012,Petermann1979} on the real near-BPS slice ($T_{\mathrm{EP}}^{\mathrm{cov}}(0.625) = 0.004815$). Because the complexified finite-$T_H$ supersymmetric Cabo-Bizet--Cassani--Martelli--Murthy (CCMM) saddle~\cite{CaboBizetCassaniMartelliMurthy2019,CassaniPapini2019} explicitly breaks $\PT$ symmetry via $\operatorname{Im} r_+, \operatorname{Im} q \neq 0$, does the real-slice $\PT$-EP unfold smoothly off the supersymmetric trajectory, or can an exceptional point ever collide with the finite-$T_H$ index saddle?
+  \item \textbf{Complete Non-Axisymmetric Gravitino Atlas ($\mathrm{PSU}(1,1|2)$ vs.\ $\mathrm{SU}(1,1|1)$ and Bulk Chiral Primaries):} How does the $\mathrm{SU}(2)$ doublet ($m_\phi = \pm\frac{1}{2}$) of flat 1/2-BPS RN contrast with the rotating 1/4-BPS $\mathrm{SU}(1,1|1)$ singlet ($m_\phi = +\frac{1}{2}$) in a single 2D 16-component Rarita--Schwinger solver? Moreover, in global $\AdS_4$, rotating charged BPS black holes saturate $\Omega_H L = \Phi_e = 1$, where bulk charged gravitino modes with $m_\phi = -\frac{3}{2}, -\frac{5}{2}, \dots$ saturate the 3D $\mathcal{N}=2$ SCFT chiral-primary unitarity bound $\Delta - J - |Q_R| = 0$. Do these bulk chiral-primary modes appear directly in the 2D Rarita--Schwinger spectrum, and why do they contribute $0\cdot\ln T_H$ rather than spoiling the $\mathrm{SU}(1,1|1)$ index cancellation?
+\end{enumerate}
+
+All results reported in this work are presented strictly as independently reproducible symbolic and numerical findings open to peer critique, with every numerical entry verifiable verbatim against archived JSON datasets via a standalone 5-gate harness (\code{src/p7\_00}--\code{src/p7\_04}, \texttt{bash reproduce\_all.sh -{}-verify-fast}).
+
+% ==============================================================================
+\section{General-$(n_\tau, m_\phi)$ 4D DeWitt $R_\xi$ Operator and Simultaneous Helicity Basis}
+\label{sec:core}
+% ==============================================================================
+\subsection{Euclidean Action, Horizon-Factored Carter Geometry, and Covariant $R_\xi$ Composition}
+Minimal 4D $\mathcal{N}=2$ gauged supergravity with $\AdS_4$ inverse radius $g = 1/L$ ($L=1$ for $\AdS_4$, $L=\infty$ for asymptotically flat spacetimes) is described by the Euclidean Einstein--Maxwell--$\Lambda$ action~\cite{KosteleckyPerry1996,CaldarelliKlemm1999}
+\begin{equation}
+  I_E = -\frac{1}{16\pi G_4}\int \dd^4 x\,\sqrt{g}\,\bigl(R + 6g^2 - F_{ab}F^{ab}\bigr),
+  \label{eq:action}
+\end{equation}
+with background trace-reversed Einstein and Maxwell equations
+\begin{equation}
+  R_{ab} + 3g^2\eta_{ab} - 2\Bigl(F_{ac}F_b{}^c - \frac{1}{4}\eta_{ab}F_{cd}F^{cd}\Bigr) = 0, \qquad \nabla_b F^{ba} = 0.
+  \label{eq:eom}
+\end{equation}
+In co-rotating Euclidean Boyer--Lindquist coordinates $(\tau, r, u=\cos\theta, \tilde{\phi})$ with Euclidean spin $a_E = \ii a$ (real $a$ for real Euclidean saddles, complex $(r_+, q)$ for the CCMM saddle), the metric and background gauge potential are implemented with exact horizon factoring $\Delta_r(r_+ + u_{\mathrm{rad}}) = u_{\mathrm{rad}}(u_{\mathrm{rad}} + r_+ - r_-)\cdots$ so that near-extremal evaluations down to $T_H = 10^{-5}$ avoid \code{float64} catastrophic cancellation, and all first and second derivatives of the tetrad, spin connection, Riemann tensor, and field strength are computed via exact forward-mode holomorphic dual numbers (\code{ComplexDual}, zero finite differences).
+
+For arbitrary Fourier harmonics $\Phi(\tau, r, u, \tilde{\phi}) = \Phi(r, u)\,e^{\ii n_\tau \kappa \tau + \ii m_\phi \tilde{\phi}}$ ($n_\tau, m_\phi \in \mathbb{Z}$), the 14-component perturbation vector $\Phi = (h_{00}, h_{11}, h_{22}, h_{33}, h_{12}, h_{03}, h_{01}, h_{02}, h_{13}, h_{23}, a_0, a_1, a_2, a_3)^T$ carries the exact Gibbons--Hawking--Perry (GHP) rotated~\cite{GibbonsHawkingPerry1978} DeWitt supermetric $\GDW = \operatorname{diag}(I_4,\, 2 I_6,\, 4 I_4)$ on the diagonal-metric, off-diagonal-metric, and Maxwell blocks (after $h^a{}_a \to \ii h^a{}_a$ conformal rotation, with trace-reversing map $\bar{h}_{ab} = h_{ab} - \frac{1}{2}\eta_{ab}h^c{}_c$). The raw gauge-invariant physical fluctuation operator $\Ophys$, the two-parameter covariant $R_\xi$ operator $\Ocov(\xi_g, \xi_A)$, and the exact analytic 5-component Faddeev--Popov ghost operator $\Kcov$ are composed strictly analytically from the first-order gauge generator $\Glift$ (diffeomorphisms $\xi_a$ plus $\mathrm{U}(1)$ transformations $\Lambda$) and the DeWitt-adjoint covariant gauge-fixing functional $\Bcov$:
+\begin{align}
+  \Ophys &= \mathcal{O}_{14} + \Gtilde\,\Bdec, \qquad
+  \Ocov(\xi_g, \xi_A) = \Ophys - \Glift\,\Xi\,\Bcov, \qquad
+  \Kcov = -\Bcov\,\Glift,
+  \label{eq:ops}
+\end{align}
+where $\Xi = \operatorname{diag}(\xi_g I_4, \xi_A)$ and $\Bcov$ includes the exact electromagnetic diffeomorphism cross-coupling $F_{bc}a^c$ so that $\Ophys \Glift = 0$, $\Bcov \Ophys = 0$, and $\Bcov \Ocov(\xi_g, \xi_A) = \Xi\,\Kcov\,\Bcov$ hold identically for every $(n_\tau, m_\phi)$ (with $\Bcov \Ocov = \Kcov \Bcov$ at $\xi_g = \xi_A = 1$). Note that varying $\xi_g$ or $\xi_A$ across $[0.4, 2.5]$ constitutes a $6.25\times$ sweep ($+525\%$ from $0.4$ to $2.5$) of the pure-gauge sector $\Xi\,\Kcov$, leaving physical eigenvalues invariant to spectral discretization precision.
+
+\subsection{Exact Simultaneous $(b, s)$ Helicity Basis and Full-Polar Discretization}
+At $m_\phi = 0$, North ($u = +1$) and South ($u = -1$) polar centrifugal exponents coincide, allowing a half-polar grid $u \in (0, 1)$. For general $m_\phi \neq 0$, however, the polar spin weight $s \in \{0, \pm 1, \pm 2\}$ splits the North and South Frobenius exponents asymmetrically:
+\begin{equation}
+  m_B = |n_\tau + b| \;\; (r \to r_+), \qquad p_N = |m_\phi + s| \;\; (u \to +1), \qquad p_S = |m_\phi - s| \;\; (u \to -1),
+  \label{eq:frobenius}
+\end{equation}
+where $b \in \{0, \pm 1, \pm 2\}$ is the $(0,1)$ horizon-bolt helicity and $s \in \{0, \pm 1, \pm 2\}$ is the $(2,3)$ polar helicity. Because the $(0,1)$ and $(2,3)$ planes commute in the local orthonormal frame, we construct exact $14\times 14$ ($U_{14}$) and $5\times 5$ ($U_5$) change-of-basis matrices that simultaneously diagonalize all three regular-singular Frobenius operators at the bolt, North pole, and South pole. A subtle numerical detail is crucial: because off-diagonal metric components $h_{01}, h_{23}$ are stored without $\sqrt{2}$ in \code{SYM\_PAIRS}, the columns of $U_{14}$ carrying $(b=\pm 2, s=0)$ and $(b=0, s=\pm 2)$ have Euclidean norm $0.75$ rather than $1$. Using the exact matrix inverse $U_{14}^{-1}$ (rather than $U_{14}^\dagger$) preserves exact similarity ($\|U_{14}^{-1}U_{14} - I\|_\infty = 1.01\times 10^{-17}$, $\|U_5^{-1}U_5 - I\|_\infty = 1.01\times 10^{-17}$) and eliminates gauge-residual leakage across $R_\xi$ sweeps by one to two orders of magnitude.
+
+We pair a folded radial Chebyshev--Lobatto grid on $y \in (0, 1)$ ($r = r_+ + \sigma_r |r_+| y^2/(1-y^2)$, enforcing exact even/odd parity at $y=0$ and normalizable $O(1/r^2)$ / $O(1/r^3)$ UV decay at $y=1$) with a \emph{full-polar} Chebyshev--Gauss grid on $u \in (-1, 1)$ carrying the exact asymmetric Frobenius envelope $(1-u)^{p_N/2}(1+u)^{p_S/2}$ for each helicity channel.
+
+\subsection{Gate P7-00: Non-Circular Oracles and 12--13 Digit $\mathrm{SO}(3)$ Multiplet Degeneracy}
+Table~\ref{tab:p7_00} summarizes Gate~P7-00 (\code{src/p7\_00\_4d\_general\_m\_dewitt\_core.py}, archived in \code{data/gate\_p7\_00\_general\_m\_oracles.json}). Background Einstein--Maxwell--$\Lambda$ and Bianchi residuals hold at $3.33\times 10^{-16}$--$5.55\times 10^{-15}$ across real KN--$\AdS_4$, flat Kerr, and the complex CCMM saddle; the full 2D operator identities $\Ophys\Glift = 0$, $\Bcov\Ophys = 0$, and $\Bcov\Ocov = \Kcov\Bcov$ hold at $2.13\times 10^{-11}$--$1.18\times 10^{-10}$ across all four tested $(n_\tau, m_\phi)$ sectors including $m_\phi = +1, +2$; and static RN--$\AdS_4$ reproduces exact $\mathrm{SO}(3)$ multiplet degeneracy across $m_\phi$ to 12--13 significant digits.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Gate P7-00 non-circular algebraic, Frobenius, and $\mathrm{SO}(3)$ symmetry oracles} (\code{data/gate\_p7\_00\_general\_m\_oracles.json}). All 2D algebraic identities are evaluated on rotating charged KN--$\AdS_4$ ($r_+=0.50, a=0.25, q=0.50$); $\mathrm{SO}(3)$ degeneracy is tested on static RN--$\AdS_4$ ($r_+=0.50, a=0$).}
+\label{tab:p7_00}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Oracle / Test Sector & Quantity & Measured Value & Precision \\
+\midrule
+Similarity inverses & $\|U_{14}^{-1}U_{14}-I\|_\infty,\; \|U_5^{-1}U_5-I\|_\infty$ & $1.01\times 10^{-17},\; 1.01\times 10^{-17}$ & Machine $\epsilon$ \\
+Background EOMs & Real KN--$\AdS_4$ / Flat Kerr / CCMM & $5.55\times 10^{-15}$ / $7.22\times 10^{-16}$ / $3.55\times 10^{-15}$ & 15--16 digits \\
+2D Bianchi/BRST $(0,0)$ & $\Ophys\Glift,\; \Bcov\Ophys,\; \Bcov\Ocov-\Kcov\Bcov$ & $4.40\times 10^{-11},\; 2.13\times 10^{-11},\; 1.16\times 10^{-10}$ & 10--11 digits \\
+2D Bianchi/BRST $(0,+1)$ & $\Ophys\Glift,\; \Bcov\Ophys,\; \Bcov\Ocov-\Kcov\Bcov$ & $4.92\times 10^{-11},\; 4.67\times 10^{-11},\; 1.15\times 10^{-10}$ & 10--11 digits \\
+2D Bianchi/BRST $(1,+1)$ & $\Ophys\Glift,\; \Bcov\Ophys,\; \Bcov\Ocov-\Kcov\Bcov$ & $4.94\times 10^{-11},\; 4.59\times 10^{-11},\; 1.18\times 10^{-10}$ & 10--11 digits \\
+2D Bianchi/BRST $(0,+2)$ & $\Ophys\Glift,\; \Bcov\Ophys,\; \Bcov\Ocov-\Kcov\Bcov$ & $6.29\times 10^{-11},\; 9.57\times 10^{-11},\; 1.18\times 10^{-10}$ & 10--11 digits \\
+Frobenius $U_{14}$ diag. & Bolt / North / South ($n_\tau=1, m_\phi=1$) & $7.41\times 10^{-6}$ / $2.06\times 10^{-6}$ / $2.06\times 10^{-6}$ & $O(\delta r, \delta u)$ \\
+$\mathrm{SO}(3)$ $\ell=1$ ($T_H=0.05$) & $m_\phi\in\{-1,0,+1\}$ ($\lambda=0.4054036242$) & Abs.\ spread $2.96\times 10^{-12}$ & 12 digits \\
+$\mathrm{SO}(3)$ $\ell=1$ ($T_H=10^{-3}$) & $m_\phi\in\{-1,0,+1\}$ ($\lambda/T_H=88.9582766$) & Rel.\ spread $1.87\times 10^{-12}$ & 12 digits \\
+$\mathrm{SO}(3)$ $\ell=2$ ($T_H=0.05$) & $m_\phi\in\{-2,0,+1,+2\}$ ($\lambda=2.4973532716$) & Abs.\ spread $2.12\times 10^{-13}$ & 13 digits \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ==============================================================================
+\section{Universal $12\pi I_*/r_*^4$ $\mathrm{SU}(2)$ Law, 12-Digit 1D Validation, and $\mathrm{SU}(2)\to\mathrm{U}(1)_\phi$ Complex Lifting}
+\label{sec:su2_lifting}
+% ==============================================================================
+\subsection{Zero-Shared-Code 1D Axial $\ell=1$ Radial ODE Benchmark (Gate P7-01A)}
+On static spherically symmetric RN--$\AdS_4$ ($a = 0$, $f(r) = 1 - 2M/r + q^2/r^2 + r^2/L^2$), the $\mathrm{SO}(3)$ rotational zero modes reside strictly in the odd-parity (axial) $\ell = 1$ sector parametrized by three radial functions $(H_0(r), H_1(r), A_3(r))\sin\theta\,e^{\ii n_\tau\kappa\tau}$ corresponding to $h_{03}, h_{13}, a_3$ in the $m_\phi = 0$ representative (which is strictly degenerate with $m_\phi = \pm 1$ by $\mathrm{SO}(3)$ invariance). In \code{src/p7\_01\_su2\_1d\_ode\_and\_rotational\_lifting.py}, we derive and assemble this $3\times 3$ DeWitt-covariant radial ODE directly from $f(r)$ with \textbf{zero geometry or operator imports} from \code{p7\_00}.
+
+On identical radial grids ($N_y = 32$), the independent 1D ODE reproduces the full 2D 14-component PDE across all three $m_\phi \in \{-1, 0, +1\}$ modes to \textbf{12 significant digits}:
+\begin{itemize}
+  \item $T_H = 3\times 10^{-3}$ ($\sigma_r = 0.12$): $\lambda_{\mathrm{1D}} = 0.265691996110$ vs.\ $\lambda_{\mathrm{2D}}(m=-1, 0, +1)$ matching to relative difference $2.22\times 10^{-12}$ (converged $N_y=96$ value $0.266899384865$; 1D $R_\xi$ spread $4.85\times 10^{-7}$).
+  \item $T_H = 10^{-3}$ ($\sigma_r = 0.05$): $\lambda_{\mathrm{1D}} = 0.088997074475$ vs.\ $\lambda_{\mathrm{2D}}(m=-1, 0, +1)$ matching to relative difference $4.26\times 10^{-12}$ (converged $N_y=96$ value $0.089019159220$; 1D $R_\xi$ spread $2.34\times 10^{-7}$).
+\end{itemize}
+
+\subsection{First-Principles Analytic Derivation of $\lambda_{\mathrm{SU}(2)}^{(n)}/T_H = 12\pi n I_*/r_*^4$ (Gates P7-01B, P7-04)}
+Unlike the axisymmetric $\ell = 0$ $\mathrm{U}(1)_{\mathrm{EM}}$ mode analyzed in Paper~V~\cite{Rosero2026Paper5}---whose covariant gauge slice induces a metric cross-term that flips the sign of the Euclidean bilinear DeWitt norm---the axial $\ell = 1$ $\mathrm{SU}(2)$ mode is a \emph{pure-graviton, positive-DeWitt-norm} perturbation at $T_H \to 0$. The reason is elementary: on the Kunduri--Lucietti near-horizon $\AdS_2 \times S^2$ geometry~\cite{KunduriLucietti2013}, the near-horizon $\mathrm{SU}(2)$ zero mode is generated by an $\AdS_2$-harmonic azimuthal diffeomorphism $\phi \to \phi + \alpha_n(\eta,\tilde{\tau})$ ($\nabla_{\AdS_2}^2\alpha_n = 0$, $\alpha_n = \varepsilon \tanh^{|n|}(\eta/2)e^{\ii n\tilde{\tau}}$), giving $h_{a3} = h_{3a} = r_*\sin\theta\,\nabla_a\alpha_n$ ($a \in \{0,1\}$). Its Kaluza--Klein field strength $F_{01}^{\mathrm{KK}} = [\nabla_0, \nabla_1]\alpha_n \equiv 0$ vanishes identically on the $\AdS_2$ throat, so the graviton--photon mixing vanishes in the extremal limit ($a_{\mathrm{frac}} \to 0$) and the mode obeys $\Bcov = 0$ directly with strictly positive DeWitt norm:
+\begin{align}
+  \|h^{(n)}\|_{\mathrm{DW}}^2
+  &= \int_{\AdS_2 \times S^2}\dd^4 x\,\sqrt{g}\; 2\sum_{a=0,1} |h_{a3}|^2
+   = 2\left(\int_{S^2} r_*^4\sin^3\theta\,\dd\theta\,\dd\phi\right)\left(\int_{\AdS_2}\dd^2 x\sqrt{g_2}\,|\nabla\alpha_n|^2\right) \nonumber\\
+  &= 2\left(\frac{8\pi}{3}r_*^4\right)\bigl(2\pi|n|\,|\varepsilon|^2\bigr)
+   = \frac{32\pi^2}{3}\,|n|\,r_*^4\,|\varepsilon|^2.
+  \label{eq:su2_norm}
+\end{align}
+By 2D Weyl invariance of the Dirichlet energy, the $\AdS_2$ radius $L_2$ cancels identically from Eq.~\eqref{eq:su2_norm}. Meanwhile, the leading $O(T_H)$ rotational effective action of an $\mathrm{SO}(3)$ rotor with extremal moment of inertia $I_* = (\partial J / \partial \Omega_H)_{a=0, T_H=0}$ is
+\begin{equation}
+  I_{\mathrm{rot}}^{(2)} = \frac{I_*}{2}\int_0^\beta \dd\tau\,|\partial_\tau\alpha_n|^2 = \frac{I_*}{2}\,\beta\,(n\kappa)^2\,|\varepsilon|^2 = 2\pi^2 n^2 I_* T_H |\varepsilon|^2,
+  \qquad I_* = \frac{r_*^3}{G_4}\frac{1 + 2r_*^2/L^2}{1 + r_*^2/L^2}.
+  \label{eq:su2_action}
+\end{equation}
+Equating $I_{\mathrm{rot}}^{(2)} = \frac{1}{64\pi G_4}\lambda_{\mathrm{SU}(2)}^{(n)}\|h^{(n)}\|_{\mathrm{DW}}^2 = \frac{\pi}{6 G_4}|n|r_*^4 \lambda_{\mathrm{SU}(2)}^{(n)}|\varepsilon|^2$ cancels $G_4$ identically and yields the exact zero-free-parameter universal rotational slope law:
+\begin{equation}
+  \lim_{T_H \to 0}\frac{\lambda_{\mathrm{SU}(2)}^{(n)}}{T_H}
+  = \frac{12\pi\,|n|\,I_*}{r_*^4}
+  = \frac{12\pi\,|n|}{r_*}\,\frac{1 + 2r_*^2/L^2}{1 + r_*^2/L^2}
+  \;\xrightarrow{\;L \to \infty\;}\; \frac{12\pi\,|n|}{r_*}.
+  \label{eq:su2_slope}
+\end{equation}
+Gate~P7-04 independently verifies $I_*$ via exact complex-step differentiation of the classical KN--$\AdS_4$ thermodynamics to $0$--$3.2\times 10^{-16}$, and Gate~P7-01B confirms Eq.~\eqref{eq:su2_slope} across five backgrounds down to $T_H = 3\times 10^{-5}$ ($10^{-5}$ for flat RN) to $0.020\%$--$0.025\%$ (Table~\ref{tab:su2_slopes}), together with the $n_\tau = 2$ harmonic check ($180.000$ vs.\ $180.956$, $0.53\%$ at $T_H = 10^{-4}$). Note how the flat RN slope $12\pi/r_*$ cleanly exceeds the spin-2 $\mathrm{SL}(2,\mathbb{R})$ slope $4\pi |n|/r_*$ ($8\pi/r_*$ at $n=2$) while remaining strictly positive-norm and graviton-dominated ($a_{\mathrm{frac}} \le 8.1\times 10^{-4}$).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Zero-free-parameter verification of the $\mathrm{SU}(2)$ rotational slope law $\lim_{T_H\to 0}\lambda_{\mathrm{SU}(2)}^{(1)}/T_H = 12\pi I_*/r_*^4$} (\code{data/gate\_p7\_01\_su2\_1d\_and\_lifting.json}, \code{gate\_p7\_04}). Extrapolation uses Richardson linear-in-$T_H$ extrapolation from the two lowest temperatures ($10^{-4}, 3\times 10^{-5}$ for $\AdS_4$; $3\times 10^{-5}, 10^{-5}$ for flat RN).}
+\label{tab:su2_slopes}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Background & $I_*$ (cstep err) & $\lambda/T_H$ ($T_{\mathrm{best}}$) & Extrapolated & Exact $12\pi I_*/r_*^4$ & Rel.\ err & $a_{\mathrm{frac}}$ \\
+\midrule
+$\AdS_4,\; r_*=0.40$ & $0.072828$ ($1.9\times 10^{-16}$) & $107.12841$ & $107.22377$ & $107.24747$ & $2.21\times 10^{-4}$ & $3.31\times 10^{-4}$ \\
+$\AdS_4,\; r_*=0.50$ & $0.150000$ ($0.0\times 10^{0}$) & $90.37914$ & $90.45526$ & $90.47787$ & $2.50\times 10^{-4}$ & $4.21\times 10^{-4}$ \\
+$\AdS_4,\; r_*=0.80$ & $0.711805$ ($0.0\times 10^{0}$) & $65.45768$ & $65.49786$ & $65.51370$ & $2.42\times 10^{-4}$ & $6.53\times 10^{-4}$ \\
+$\AdS_4,\; r_*=1.20$ & $2.747803$ ($3.2\times 10^{-16}$) & $49.92880$ & $49.94652$ & $49.95647$ & $1.99\times 10^{-4}$ & $8.07\times 10^{-4}$ \\
+Flat RN, $r_*=1.00$ & $1.000000$ ($0.0\times 10^{0}$) & $37.53797$ & $37.70870$ & $37.69911$ & $2.54\times 10^{-4}$ & $2.51\times 10^{-4}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Full 2D Complex $\mathrm{SU}(2) \to \mathrm{U}(1)_\phi$ Rotational Lifting Crossover (Gate P7-01C)}
+When spin $a > 0$ ($\Omega_H \neq 0$) is switched on in co-rotating coordinates, the Euclidean Killing derivative acting on an azimuthal harmonic $e^{\ii n_\tau\kappa\tau + \ii m_\phi\tilde{\phi}}$ receives a chemical-potential shift $\partial_\tau \to \partial_\tau - \ii\Omega_H\partial_{\tilde{\phi}}$ relative to the non-rotating frame. In the rotational effective action $I_{\mathrm{rot}}$ for the $\mathrm{SU}(2)$ triplet $m_\phi \in \{-1, 0, +1\}$, the unbroken generator $m_\phi = 0$ stays unshifted, whereas the two broken raising/lowering generators $m_\phi = \pm 1$ experience a pure imaginary frequency shift $n_\tau\kappa \to n_\tau\kappa \mp \ii\Omega_H$ at leading order in $\Omega_H$:
+\begin{equation}
+  \lambda_{1,\pm 1}(T_H, \Omega_H) = c_{\mathrm{SU}(2)}\!\left(T_H \mp \frac{\ii}{2\pi}\Omega_H\right) + O(\Omega_H^2), \qquad
+  \lambda_{1,0}(T_H, \Omega_H) = c_{\mathrm{SU}(2)} T_H + O(\Omega_H^2).
+  \label{eq:su2_lifting}
+\end{equation}
+Consequently, the conjugate pair product entering the one-loop determinant factorizes smoothly as
+\begin{equation}
+  \lambda_{1,+1}\lambda_{1,-1} = |\lambda_{1,+1}|^2 = c_{\mathrm{SU}(2)}^2\!\left[T_H^2 + \left(\frac{\Omega_H}{2\pi}\right)^2\right] + O(\Omega_H^4),
+  \label{eq:su2_crossover}
+\end{equation}
+which directly interpolates the rotational logarithmic contribution from $+\frac{3}{2}\ln T_H$ at $\Omega_H \ll 2\pi T_H$ to $+\frac{1}{2}\ln T_H + \ln(\Omega_H/2\pi)$ at $\Omega_H \gg 2\pi T_H$---turning the two broken $m_\phi = \pm 1$ zero modes into $O(\Omega_H)$ gapped modes while leaving the unbroken axisymmetric $m_\phi = 0$ $\mathrm{U}(1)_\phi$ zero mode intact.
+
+Gate~P7-01C tests Eq.~\eqref{eq:su2_lifting} directly in the full 2D 14-component DeWitt-covariant PDE at $r_+ = 0.50, T_H = 10^{-3}$ across $a \in [0, 0.05]$ ($\Omega_H \in [0, 0.2475]$, Fig.~\ref{fig:master}a). At $a = 0.001$ ($\Omega_H = 0.005000$), $\lambda_{1,+1} = +0.089015 - 0.070720\ii$ matches the finite-$T_H$ prediction $-c_{\mathrm{fin}}\Omega_H/(2\pi) = -0.070790\ii$ to $0.100\%$ ($0.129\%$ at $a=0.002$, $0.295\%$ at $a=0.005$, $0.628\%$ at $a=0.010$); exact complex-conjugate pairing $|\lambda_{1,-1} - \lambda_{1,+1}^*| \le 2.48\times 10^{-13}$ holds at every spin; the unbroken $m_\phi = 0$ mode stays locked at $+0.08896 \to +0.08992$; and the 5-corner $(\xi_g, \xi_A) \in [0.4, 2.5]^2$ sweep at $a = 0.010$ confirms gauge invariance to relative spread $3.62\times 10^{-5}$ ($\max\mathcal{B}_{\mathrm{res}} = 8.79\times 10^{-4}$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_p7_4d_m_nonzero_qg.png}
+\caption{\textbf{Master Paper VII synthesis (100\% JSON-driven from \code{gate\_p7\_01}--\code{04}).} \textbf{(a)} Full 2D $\mathrm{SU}(2)\to\mathrm{U}(1)_\phi$ complex lifting at $r_+=0.50, T_H=10^{-3}$ verifying $|\lambda_{1,\pm 1}| = c_{\mathrm{SU}(2)}\sqrt{T_H^2+(\Omega_H/2\pi)^2}$ while $m_\phi=0$ stays locked; inset confirms the exact $12\pi I_*/r_*^4$ law across four $\AdS_4$ radii and flat RN ($12\pi$). \textbf{(b)} Stationary $n_\tau=0, m_\phi=\pm 1$ spectrum across the Hawking--Reall bound $\Omega_H L = 1$ ($a=0.25$): smooth zero crossing on vacuum Kerr--$\AdS_4$ ($q=0$) vs.\ the new strictly $R_\xi$-invariant stationary $\PT$-EP at $a_{\mathrm{EP}}=0.2462$ on charged KN--$\AdS_4$ ($q=0.50$); inset confirms linear $(\lambda_1-\lambda_2)^2$ scaling ($R^2 = 0.9999$) and diverging Petermann factor $K_P^{\max} = 8.1\times 10^5$. \textbf{(c)} Complex-CCMM analytic continuation ($s \in [0, 1]$) unfolding the genuine real-slice $n_\tau=1$ $\PT$-EP into two simple $O(1)$ modes while $\lambda_{\mathrm{U}(1)_R}$ crosses smoothly across the bilinear-norm null surface (inset). \textbf{(d)} Non-axisymmetric 2D gravitino atlas ($T_H=10^{-3}$): bulk chiral-primary $m_\phi=-\frac{3}{2}$ crossing zero linearly at $a=0.25$, horizon-peaked CCMM $\mathrm{SU}(1,1|1)$ singlet ($m=+\frac{1}{2}$), bulk-resolved gapped controls ($m=-\frac{1}{2}, +\frac{3}{2}$), and flat 1/2-BPS $\mathrm{PSU}(1,1|2)$ doublet/$\sqrt{3}$ scaling (inset).}
+\label{fig:master}
+\end{figure}
+
+% ==============================================================================
+\section{Stationary $m_\phi=\pm 1$ Hawking--Reall Zero/Negative Mode and Charged Stationary $\PT$-EP}
+\label{sec:hawking_reall}
+% ==============================================================================
+\subsection{Vacuum Kerr--$\AdS_4$ ($q = 0$): Exact Zero Crossing at $\Omega_H L = 1$ (Gate P7-02A)}
+In co-rotating $\AdS_4$ coordinates, the asymptotic inverse metric component $g^{\tilde{\phi}\tilde{\phi}} \sim r^{-2}(\sin^{-2}\theta - \Omega_H^2 L^2)$ changes sign precisely at the Hawking--Reall superradiant bound $\Omega_H L = 1$ ($a = r_+^2/L^2$)~\cite{HawkingReall2000,CardosoDias2004,CardosoDiasYoshida2006}, where the co-rotating horizon Killing vector $\partial_\tau + \Omega_H\partial_\phi$ ceases to remain globally timelike near the conformal boundary and the stationary ($n_\tau = 0, m_\phi = \pm 1$) $\mathrm{SO}(3,2)$ threshold $\omega_{\AdS_4} = 1 = |m_\phi|\Omega_H$ hits zero.
+
+Gate~P7-02A tracks the lowest physical stationary ($n_\tau = 0, m_\phi = \pm 1$) eigenmode of $\Ocov(\xi_g, \xi_A)$ on vacuum Kerr--$\AdS_4$ ($q = 0, L = 1$) across $a \in [0.20, 0.30]$ at $r_+ = 0.50$ (Fig.~\ref{fig:master}b and Table~\ref{tab:hr_ptep}). Its diagnostic invariants establish beyond doubt that it is a genuine physical, non-conformal, normalizable gravitational mode:
+\begin{itemize}
+  \item \textbf{Exact zero crossing at $\Omega_H L = 1$:} At $r_+ = 0.50, a = 0.25$ ($\Omega_H = 1$), $\lambda = +4.87\times 10^{-9}$ ($\mathcal{B}_{\mathrm{res}} = 5.56\times 10^{-5}$). At a completely independent radius $r_+ = 0.80$, the zero crossing shifts precisely to $a = r_+^2 = 0.64$ ($\lambda = +0.11888 \to +6.86\times 10^{-5} \to -0.12244$ across $a = 0.62, 0.64, 0.66$).
+  \item \textbf{Traceless, pure-graviton, positive-DeWitt-norm, normalizable negative mode for $\Omega_H L > 1$:} At $r_+ = 0.50, a = 0.27$ ($\Omega_H = 1.0452$), $\lambda = -0.3602151$ converges cleanly across four grids ($24\times 8 \to 28\times 10 \to 28\times 10\text{ at }\sigma_r=0.6 \to 32\times 12$, where $\mathcal{B}_{\mathrm{res}}$ drops $1.23\times 10^{-3} \to 1.16\times 10^{-5}$), has $a_{\mathrm{frac}} = 4.71\times 10^{-27}$, trace fraction $\mathrm{tr}_{\mathrm{frac}} = 3.12\times 10^{-20}$ (strictly non-conformal), Hermitian DeWitt norm $+1.0000$, horizon peak $r_{\mathrm{peak}} = 0.5002$, and normalizable $\AdS_4$ radial UV falloff $\|h(r)\| \propto r^{-3.082}$ (tail ratio $2.63\times 10^{-7}$).
+  \item \textbf{Strict $R_\xi$ invariance, ghost gap, and controls:} Across all 5 corners of $(\xi_g, \xi_A) \in [0.4, 2.5]^2$ (a $6.25\times$ sweep, $+525\%$ from $0.4$ to $2.5$), $\lambda(a=0.27)$ is invariant to relative spread $8.09\times 10^{-6}$, satisfies the un-gauge-fixed physical operator equation $\|\Ophys\Phi - \lambda\Phi\|/\|\Phi\| = 9.43\times 10^{-4}$, matches $m_\phi = -1$ to $4.97\times 10^{-13}$, sits cleanly separated from the exact analytic 5-component covariant ghost spectrum ($\min\operatorname{Re}\Kcov = +2.4595$), and leaves $m_\phi = +2$ strictly positive ($\min\operatorname{Re}\lambda = +0.3652$).
+\end{itemize}
+This negative Euclidean mode is the direct one-loop static thermodynamic signature of the classical superradiant instability of Kerr--$\AdS_4$ for $\Omega_H L > 1$~\cite{HawkingReall2000,CardosoDias2004,DiasSantosWay2015}.
+
+\subsection{Charged KN--$\AdS_4$ ($q = 0.50$): Discovery of a Stationary ($n_\tau=0, m_\phi=\pm 1$) $\PT$-Breaking Exceptional Point (Gate P7-02B)}
+Remarkably, switching on electric charge ($q = 0.50, r_+ = 0.50$) does \emph{not} merely shift the Hawking--Reall zero crossing---it introduces a \textbf{new, strictly $R_\xi$-invariant, purely stationary ($n_\tau = 0, m_\phi = \pm 1$) $\PT$-breaking exceptional point} immediately below $\Omega_H L = 1$ (Fig.~\ref{fig:master}b and Table~\ref{tab:hr_ptep}).
+
+Because $F_{ab} \neq 0$ couples the graviton and photon fluctuations in the stationary $m_\phi = \pm 1$ sector ($a_{\mathrm{frac}} \approx 0.24$--$0.28$), the Euclidean operator $\Ocov$ is non-Hermitian yet $\PT$-symmetric on the real KN--$\AdS_4$ saddle. For $a < a_{\mathrm{EP}}$, the two lowest stationary physical modes form a genuine $\PT$-broken complex-conjugate pair ($\lambda = -0.22724 \pm 0.60973\ii$ at $a = 0.240$, $\mathcal{B}_{\mathrm{res}} = 1.97\times 10^{-4}$). As $a$ increases toward the Hawking--Reall bound, the imaginary parts collapse onto a second-order Jordan branch point at
+\begin{equation}
+  a_{\mathrm{EP}} = 0.246182 \qquad (\Omega_H L = 0.990734 < 1, \quad \lambda_{\mathrm{EP}} \approx -0.392),
+  \label{eq:stationary_ep}
+\end{equation}
+where the squared splitting obeys the exact linear Puiseux law
+\begin{equation}
+  (\lambda_1 - \lambda_2)^2 = 247.960\,(a - a_{\mathrm{EP}}), \qquad R^2 = 0.999857,
+  \label{eq:stationary_ep_fit}
+\end{equation}
+and the similarity-invariant biorthogonal Petermann factor $K_P = (\|M^{1/2} u_L\|_2 \|M^{1/2} v_R\|_2 / |u_L^\dagger M v_R|)^2$ diverges by more than two orders of magnitude across the transition ($K_P = 6.92\times 10^3$ at $a=0.250 \to 3.00\times 10^5$ at $a=0.2465 \to 8.07\times 10^5$ at $a=0.2460$).
+
+Immediately above $a_{\mathrm{EP}}$, the pair splits into two strictly real physical modes: the upper branch crosses zero \emph{precisely} at the Hawking--Reall bound $a = 0.2500$ ($\Omega_H L = 1$, converging across $24\times 8 \to 28\times 10 \to 32\times 12$ as $-2.91\times 10^{-4} \to -1.35\times 10^{-5} \to +4.01\times 10^{-7}$ with $\mathcal{B}_{\mathrm{res}} = 2.36\times 10^{-5}$), while the lower branch dives steeply negative ($\lambda_1 = -0.989318$ at $a = 0.2500$, $\mathcal{B}_{\mathrm{res}} = 2.48\times 10^{-5}$). All three regimes---the pre-EP complex pair ($a=0.240$), the post-EP negative mode ($a=0.250$), and the Hawking--Reall zero mode ($a=0.250$)---are invariant across all 5 corners of $(\xi_g, \xi_A) \in [0.4, 2.5]^2$ to $1.13\times 10^{-5}$, $2.81\times 10^{-5}$, and $1.54\times 10^{-5}$, respectively, while the exact analytic ghost operator stays deeply gapped ($\min\operatorname{Re}\Kcov = +2.4600$ at $a=0.240$ and $+2.4588$ at $a=0.250$). Unlike Paper~V's thermal ($n_\tau = 1, m_\phi = 0$) $\PT$-EP, this exceptional point occurs purely in the \emph{zero-Matsubara-frequency} ($n_\tau = 0$) stationary sector, proving that non-Hermitian $\PT$-breaking spectral collisions are an intrinsic feature of Euclidean rotating charged gravity even without thermal-circle excitations.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Gate P7-02 summary: vacuum Kerr--$\AdS_4$ ($q=0$) and charged KN--$\AdS_4$ ($q=0.50$) stationary $n_\tau=0, m_\phi=\pm 1$ modes across $\Omega_H L = 1$} (\code{data/gate\_p7\_02\_hawking\_reall\_and\_stationary\_ptep.json}, $r_+=0.50, L=1$).}
+\label{tab:hr_ptep}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Regime & $a$ & $\Omega_H L$ & $\lambda$ (or $\lambda_{1,2}$) & $\mathcal{B}_{\mathrm{res}}$ & $a_{\mathrm{frac}}$ & 5-corner $R_\xi$ & $\min\Kcov$ \\
+\midrule
+Vac.\ ($q=0$) & $0.240$ & $0.97529$ & $+0.1688114$ & $4.10\times 10^{-5}$ & $<10^{-22}$ & --- & --- \\
+Vac.\ ($q=0$) & $0.250$ & $1.00000$ & $+4.87\times 10^{-9}$ & $5.56\times 10^{-5}$ & $<10^{-29}$ & --- & --- \\
+Vac.\ ($q=0$) & $0.270$ & $1.04522$ & $-0.3602151$ ($32\times 12$) & $1.16\times 10^{-5}$ & $<10^{-26}$ & $8.09\times 10^{-6}$ & $+2.4595$ \\
+\midrule
+Chg.\ ($q=0.50$) & $0.240$ & $0.97529$ & $-0.227241 \pm 0.609732\ii$ & $1.97\times 10^{-4}$ & $0.257$ & $1.13\times 10^{-5}$ & $+2.4600$ \\
+Chg.\ ($q=0.50$) & $0.246$ & $0.99029$ & $-0.386584 \pm 0.110248\ii$ & $2.30\times 10^{-4}$ & $0.259$ & $K_P = 8.07\times 10^5$ & --- \\
+Chg.\ ($q=0.50$) & $0.2465$ & $0.99151$ & $-0.538498,\; -0.261542$ & $2.35\times 10^{-4}$ & $0.254, 0.265$ & $K_P = 3.00\times 10^5$ & --- \\
+Chg.\ ($q=0.50$) & $0.250$ & $1.00000$ & $-0.989318,\; +4.01\times 10^{-7}$ ($32\times 12$) & $2.48\times 10^{-5}$ & $0.242, 0.282$ & $2.81\times 10^{-5},\; 1.54\times 10^{-5}$ & $+2.4588$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ==============================================================================
+\section{Complex-CCMM Unfolding of the 4D $n_\tau=1$ $\PT$-EP (Gate P7-03A)}
+\label{sec:ccmm_unfolding}
+% ==============================================================================
+Paper~V~\cite{Rosero2026Paper5} showed that on the real near-BPS KN--$\AdS_4$ slice ($r_+ = 0.50, q = 0.625, n_\tau = 1, m_\phi = 0$), the exact DeWitt-covariant operator retains a genuine $\PT$-breaking exceptional point at $T_{\mathrm{EP}}^{\mathrm{cov}}(0.625) = 0.004815$, with a complex-conjugate pair above $T_{\mathrm{EP}}^{\mathrm{cov}}$. To determine its fate on the complexified finite-$T_H$ supersymmetric CCMM saddle~\cite{CaboBizetCassaniMartelliMurthy2019,CassaniPapini2019}---defined by $q_{\mathrm{SUSY}}(r_+, a) = r_+(1+a) + \ii(r_+^2 - a)$ and $\beta(2\Phi_e - \Omega_H L - 1) = 2\pi\ii$---Gate~P7-03A performs a smooth linear analytic continuation $(r_+(s), a(s), q(s)) = (1-s)(r_0, a_0, q_0) + s(r_1, a_1, q_1)$ for $s \in [0, 1]$ at $T_H = 0.00522$ ($N_y = 28, N_u = 14, \sigma_r = 0.15$, Fig.~\ref{fig:master}c and Table~\ref{tab:ccmm_unfolding}).
+
+At $s = 0$ (the real slice), exact $\PT$ symmetry forces the complex-conjugate pair $\lambda_A(0) = -2.00847 - 0.84157\ii$ and $\lambda_B(0) = -2.00847 + 0.84157\ii$ ($|\lambda_A - \lambda_B| = 1.6831$), accompanied by the real negative $\mathrm{U}(1)_R$ zero mode $\lambda_{\mathrm{U}(1)_R}(0) = -0.006368$ ($\mathcal{B}_{\mathrm{res}} = 4.09\times 10^{-6}$). Turning on $s > 0$ introduces explicit $\PT$-breaking via $\operatorname{Im} r_+(s), \operatorname{Im} q(s) \neq 0$, immediately lifting complex conjugacy and unfolding the Jordan branch point into two widely separated simple $O(1)$ eigenmodes on the exact CCMM saddle ($s = 1$, holonomy check $1.0000000000000036 - 4.0\times 10^{-15}\ii$):
+\begin{equation}
+  \lambda_A(1) = -1.211904 - 0.164433\ii, \qquad \lambda_B(1) = -3.541702 + 0.447845\ii, \qquad |\lambda_A - \lambda_B| = 2.4089.
+\end{equation}
+Simultaneously, the $\mathrm{U}(1)_R$ zero mode flows smoothly across the covariant bilinear-norm null surface discovered in Paper~V, flipping from negative real at $s = 0$ ($-0.006368$) through zero near $s \approx 0.64$ to positive real part at $s = 1$ ($+0.003142 - 0.000341\ii$, $\mathcal{B}_{\mathrm{res}} = 5.26\times 10^{-6}$). All three complex-CCMM eigenmodes pass the full 5-corner $(\xi_g, \xi_A) \in [0.4, 2.5]^2$ audit ($6.25\times$ sweep, $+525\%$ from $0.4$ to $2.5$):
+\begin{itemize}
+  \item $\lambda_A(1)$: absolute spread $4.66\times 10^{-5}$, relative spread $3.81\times 10^{-5}$;
+  \item $\lambda_B(1)$: absolute spread $1.64\times 10^{-5}$, relative spread $4.59\times 10^{-6}$;
+  \item $\lambda_{\mathrm{U}(1)_R}(1)$: absolute spread $1.02\times 10^{-5}$ (relative spread $3.23\times 10^{-3}$ solely because $|\lambda| = 3.16\times 10^{-3}$).
+\end{itemize}
+Tracking $(\lambda_A, \lambda_B)$ down along the supersymmetric CCMM locus from $T_H = 0.00522$ to $T_H = 0.0010$ reveals \textbf{monotonic repulsion} ($|\lambda_A - \lambda_B| = 2.4089 \to 3.8321 \to 4.9798 \to 6.2451 \to 7.8745$) while both imaginary parts shrink toward zero ($\lambda_A \to -0.27799 - 0.00513\ii$, $\lambda_B \to -8.15199 + 0.08154\ii$), directly connecting to the real split phase below $T_{\mathrm{EP}}^{\mathrm{cov}}$ as $\operatorname{Im} r_+, \operatorname{Im} q \to 0$. Thus, no $\PT$-breaking exceptional point ever intersects the complexified supersymmetric index trajectory.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Gate P7-03A: Complex-CCMM analytic unfolding ($s \in [0, 1]$ at $T_H = 0.00522$) and low-$T_H$ monotonic repulsion along the supersymmetric saddle} (\code{data/gate\_p7\_03\_ccmm\_unfolding\_and\_fermions.json}, $28\times 14$).}
+\label{tab:ccmm_unfolding}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Trajectory Point & $\lambda_A$ & $\lambda_B$ & $|\lambda_A - \lambda_B|$ & $\lambda_{\mathrm{U}(1)_R}$ & $\mathcal{B}_{\mathrm{res}}$ \\
+\midrule
+$s = 0.00$ (real $q=0.625$) & $-2.00847 - 0.84157\ii$ & $-2.00847 + 0.84157\ii$ & $1.6831$ & $-0.006368 + 0.000000\ii$ & $4.1\times 10^{-6}$ \\
+$s = 0.30$ & $-1.95490 - 0.43967\ii$ & $-2.25621 + 0.50455\ii$ & $0.9911$ & $-0.003294 - 0.000086\ii$ & $3.6\times 10^{-6}$ \\
+$s = 0.50$ & $-1.67862 - 0.20937\ii$ & $-2.67482 + 0.32658\ii$ & $1.1312$ & $-0.001348 - 0.000161\ii$ & $4.1\times 10^{-6}$ \\
+$s = 0.75$ & $-1.39930 - 0.16840\ii$ & $-3.14635 + 0.36205\ii$ & $1.8258$ & $+0.001023 - 0.000264\ii$ & $7.1\times 10^{-6}$ \\
+$s = 1.00$ (CCMM, $T=0.00522$) & $-1.21190 - 0.16443\ii$ & $-3.54170 + 0.44785\ii$ & $2.4089$ & $+0.003142 - 0.000341\ii$ & $5.3\times 10^{-6}$ \\
+\midrule
+CCMM $T_H = 0.0040$ & $-0.84057 - 0.06214\ii$ & $-4.65583 + 0.29677\ii$ & $3.8321$ & --- & $2.6\times 10^{-4}$ \\
+CCMM $T_H = 0.0030$ & $-0.62597 - 0.03119\ii$ & $-5.59946 + 0.22018\ii$ & $4.9798$ & --- & $6.0\times 10^{-4}$ \\
+CCMM $T_H = 0.0020$ & $-0.44688 - 0.01466\ii$ & $-6.68980 + 0.15165\ii$ & $6.2451$ & --- & $2.0\times 10^{-3}$ \\
+CCMM $T_H = 0.0010$ & $-0.27799 - 0.00513\ii$ & $-8.15199 + 0.08154\ii$ & $7.8745$ & --- & $5.7\times 10^{-3}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ==============================================================================
+\section{Non-Axisymmetric 2D Gravitino Atlas and 1/4-BPS Bulk Chiral-Primary Resonance Tower}
+\label{sec:gravitino_atlas}
+% ==============================================================================
+\subsection{16-Component General-$m_\phi$ Rarita--Schwinger Solver (Gate P7-03B)}
+In minimal 4D $\mathcal{N}=2$ gauged supergravity, the Dirac gravitino $\psi_a$ obeys the 16-component Rarita--Schwinger operator $\Drs\psi_a = \gamma^b \widehat{D}_b \psi_a + g\psi_a - \ii q_R (F_{ac} + \tilde{F}_{ac}\gamma_5)\psi^c$ (with $q_R = -1$ and $g = 1/L$, smoothly supporting both $L=1$ $\AdS_4$ and $L=\infty$ asymptotically flat RN). Extending Paper~V's solver to arbitrary half-integer $m_\phi \in \mathbb{Z} + \frac{1}{2}$ uses the exact unitary $16\times 16$ simultaneous $(b, s)$ spin-vector helicity basis $U_{16} = U_{\mathrm{vec}} \otimes U_{\mathrm{spin}}$ on the full-polar Chebyshev--Gauss grid $u \in (-1, 1)$, enforcing exact independent North/South exponents $p_N, p_S$ and reporting the standardized \emph{unsquared} $\gamma$-trace norm ratio $\mathrm{gtr} := \|\gamma\cdot\tilde{\psi}\|/(2\|\tilde{\psi}\|)$.
+
+Gate~P7-03B contrasts the near-horizon superalgebra of flat 1/2-BPS RN ($L = \infty, r_+ = 1, a = 0$) against rotating 1/4-BPS complex CCMM ($L = 1, a = 0.25$) directly in the same 2D solver (Table~\ref{tab:gravitino_atlas} and Fig.~\ref{fig:master}d):
+\begin{itemize}
+  \item \textbf{Flat 1/2-BPS static RN ($\mathrm{PSU}(1,1|2)$ $\mathrm{SU}(2)$ doublet):} At $T_H = 10^{-3}$ and $3\times 10^{-4}$, the $n_\tau = +\frac{3}{2}$ zero-mode eigenvalues at $m_\phi = +\frac{1}{2}$ and $m_\phi = -\frac{1}{2}$ are strictly degenerate ($18.2049\,T_H$ at $T_H = 3\times 10^{-4}$, relative difference $1.23\times 10^{-10}$, $\mathrm{gtr} = 1.73\times 10^{-3}$, horizon-peaked at $r_{\mathrm{peak}} = 1.00005$), while the next Matsubara harmonic $n_\tau = +\frac{5}{2}$ ($31.5632\,T_H$) satisfies the exact $\mathrm{PSU}(1,1|2)$ $\AdS_2$ spin-3/2 ratio $\lambda_{5/2}/\lambda_{3/2} = \sqrt{((5/2)^2 - 1/4)/((3/2)^2 - 1/4)} = \sqrt{3} \approx 1.7321$ to $0.10\%$ ($1.7338$). By contrast, $m_\phi = +\frac{3}{2}$ has no $\gamma$-traceless zero mode (lowest candidate $\mathrm{gtr} = 0.661$, strictly gapped).
+  \item \textbf{Rotating 1/4-BPS complex CCMM ($\mathrm{SU}(1,1|1)$ singlet):} At $T_H = 10^{-3}$, rotation and $\AdS_4$ gauging break the doublet down to a unique horizon-localized ($r_{\mathrm{peak}} = 0.5008$, $\psi_{0,1}$-dominated with vector weights $[1.0, 1.0, 0.0026, 0.0027]$) $\mathrm{SU}(1,1|1)$ zero mode at $m_\phi = +\frac{1}{2}$ ($|\lambda|/T_H = 7.7205$, $\mathrm{gtr} = 3.01\times 10^{-5}$), while bulk-resolved radial stretches ($\sigma_r = 0.35 \to 0.70$) confirm that $m_\phi = -\frac{1}{2}$ ($|\lambda| = 0.7240 \to 0.7314$) and $m_\phi = +\frac{3}{2}$ ($|\lambda| = 0.9539 \to 0.9608$) remain cleanly $O(1)$ gapped.
+\end{itemize}
+
+\subsection{1/4-BPS Bulk Chiral-Primary Gravitino Resonance Tower ($m_\phi = -\frac{3}{2}, -\frac{5}{2}$) and Hurwitz-Zeta $0\cdot\ln T_H$ Cancellation (Gates P7-03C, P7-04)}
+Scanning negative half-integer azimuthal modes $m_\phi \le -\frac{3}{2}$ on the 1/4-BPS CCMM saddle reveals an unexpected second class of light gravitino modes---structurally opposite to the near-horizon $\mathrm{SU}(1,1|1)$ zero mode at $m_\phi = +\frac{1}{2}$ (Table~\ref{tab:gravitino_atlas} and Fig.~\ref{fig:master}d):
+\begin{enumerate}
+  \item \textbf{Bulk-peaked angular profile:} At $m_\phi = -\frac{3}{2}, n_\tau = +\frac{3}{2}, T_H = 10^{-3}$, three-grid convergence ($(24\times 8, \sigma_r=0.15) \to (28\times 10, 0.15) \to (32\times 12, 0.25)$) pins down $\lambda = +0.019208 + 0.044673\ii$ ($|\lambda| = 0.048627$, 4-digit drift $7.7\times 10^{-5}$, $\mathrm{gtr}$ dropping $1.21\times 10^{-2} \to 5.57\times 10^{-3}$). Unlike the horizon-peaked $\psi_{0,1}$ singlet at $m_\phi = +\frac{1}{2}$ ($r_{\mathrm{peak}} = 0.5008$), this mode peaks \emph{deep in the $\AdS_4$ bulk} at $r_{\mathrm{peak}} = 0.574$--$0.604$ ($0.674$ at $m_\phi = -\frac{5}{2}$) and is dominated by the \emph{angular} components $\psi_{2,3}$ (weights $[0.386, 0.467, 0.802, 1.000]$).
+  \item \textbf{Exact 3D $\mathcal{N}=2$ SCFT chiral-primary saturation at $\Omega_H L = \Phi_e = 1$:} In global $\AdS_4$, a charged gravitino mode of angular momentum $J = |m_\phi|$ ($m_\phi = -\frac{3}{2}, -\frac{5}{2}, \dots$) and $R$-charge $Q_R = -1$ has lowest global $\AdS_4$ conformal dimension $\Delta_{\min} = |m_\phi| + 1$. Its co-rotating chemical-potential frequency is therefore
+  \begin{equation}
+    \omega_{\mathrm{eff}} = \Delta_{\min} - |m_\phi|\Omega_H L - |Q_R|\Phi_e = (|m_\phi| + 1) - |m_\phi|\Omega_H L - \Phi_e,
+    \label{eq:scft_chiral}
+  \end{equation}
+  which vanishes identically for every $m_\phi = -\frac{3}{2}, -\frac{5}{2}, \dots$ precisely at the 1/4-BPS chemical-potential locus $\Omega_H L = \Phi_e = 1$ ($a = 0.25$ at $r_+ = 0.50$), saturating the 3D $\mathcal{N}=2$ SCFT chiral-primary bound $\Delta - J - |Q_R| = 0$! Sweeping $a \in [0.05, 0.28]$ on the real near-extremal slice ($T_H = 10^{-3}$) confirms Eq.~\eqref{eq:scft_chiral} directly: $\operatorname{Re}\lambda$ is $O(1)$ gapped at low spin ($+0.8911$ at $a=0.05$, $+0.6561$ at $a=0.15$) and crosses zero \emph{linearly} right across $a = 0.25$ ($+0.2161 \to +0.0816 \to +0.0135 \to -0.0548 \to -0.1915$ for $a = 0.22, 0.24, 0.25, 0.26, 0.28$), while at $a = 0.25$ on CCMM the residual thermal eigenvalue scales linearly with $T_H$ ($|\lambda|/T_H = 44.12 \to 48.63 \to 51.71$ for $T_H = 3\times 10^{-3} \to 10^{-3} \to 3\times 10^{-4}$). By contrast, graviton ($\ell = j \ge 2$) and graviphoton ($\ell = j \ge 1$) bulk modes carry $Q_R = 0$ and $\Delta_{\min} = j + 1$, leaving a strict unit BPS gap $\Delta_{\min} - j\,\Omega_H L = 1$ at $\Omega_H L = 1$ (except for the $j = 1$ $\mathrm{SO}(3,2)$ Hawking--Reall descendant of Sec.~\ref{sec:hawking_reall}).
+  \item \textbf{Complete Matsubara tower and Hurwitz-zeta $0\cdot\ln T_H$ cancellation:} Why does this infinite $m_\phi = -\frac{3}{2}, -\frac{5}{2}, \dots$ resonance tower---each mode scaling as $O(T_H)$ right at $a = 0.25$---\emph{not} generate a spurious $\ln T_H$ contribution that would ruin the exact $\mathrm{SU}(1,1|1)$ $T_H^0$ index? Gate~P7-03C computes the entire Matsubara ladder $n_\tau \in \{-\frac{1}{2}, +\frac{1}{2}, +\frac{3}{2}, +\frac{5}{2}\}$ at both $m_\phi = -\frac{3}{2}$ and $m_\phi = -\frac{5}{2}$ and proves that \textbf{no Matsubara mode is missing}: in particular, $n_\tau = +\frac{1}{2}$ is \emph{present and nonzero} ($+0.0163 + 0.0197\ii$ at $m=-\frac{3}{2}$, $+0.0138 + 0.0170\ii$ at $m=-\frac{5}{2}$), in sharp contrast to the near-horizon $\mathrm{SU}(1,1|1)$ singlet at $m_\phi = +\frac{1}{2}$ where $n_\tau = +\frac{1}{2}$ is the removed global Killing spinor! Using the exact Bernoulli Hurwitz-zeta identity $\zeta_H(0, \alpha) = \frac{1}{2} - \alpha$ (Gate~P7-04, error $5.6\times 10^{-17}$):
+  \begin{equation}
+    \sum_{n_\tau \in \mathbb{Z} + \frac{1}{2}} 1 = \zeta_H\!\Bigl(0, \tfrac{1}{2}+\delta\Bigr) + \zeta_H\!\Bigl(0, \tfrac{1}{2}-\delta\Bigr) = (-\delta) + (+\delta) = 0 \implies 0\cdot\ln T_H,
+    \label{eq:hurwitz_chiral}
+  \end{equation}
+  whereas removing the single $n_\tau = +\frac{1}{2}$ Killing spinor at $m_\phi = +\frac{1}{2}$ yields $\zeta_H(0,\frac{1}{2}) - 1 = -1$ (producing the exact fermionic $-\ln T_H$ per chiral pair that cancels the bosonic Schwarzian/$\mathrm{U}(1)_R$ $+\ln T_H$). Thus, each bulk chiral-primary mode contributes purely as an $O(1)$ superconformal-index single-letter factor without altering the low-temperature $\ln T_H$ anomaly.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Gates P7-03B/C: Non-axisymmetric 2D 16-component gravitino atlas} (\code{data/gate\_p7\_03\_ccmm\_unfolding\_and\_fermions.json}). All $\gamma$-trace ratios use the standardized unsquared norm $\mathrm{gtr} = \|\gamma\cdot\tilde{\psi}\|/(2\|\tilde{\psi}\|)$.}
+\label{tab:gravitino_atlas}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Background & $(n_\tau, m_\phi)$ & $\lambda$ or $|\lambda|/T_H$ & $\mathrm{gtr}$ & $r_{\mathrm{peak}}$ & Structure / Classification \\
+\midrule
+Flat RN ($T=3\times 10^{-4}$) & $(+\frac{3}{2}, +\frac{1}{2})$ & $18.2049\,T_H$ & $1.73\times 10^{-3}$ & $1.0001$ & $\mathrm{PSU}(1,1|2)$ doublet ($m=+\frac{1}{2}$) \\
+Flat RN ($T=3\times 10^{-4}$) & $(+\frac{3}{2}, -\frac{1}{2})$ & $18.2049\,T_H$ & $1.73\times 10^{-3}$ & $1.0001$ & Exact doublet (diff $1.23\times 10^{-10}$) \\
+Flat RN ($T=3\times 10^{-4}$) & $(+\frac{5}{2}, +\frac{1}{2})$ & $31.5632\,T_H$ & $1.84\times 10^{-3}$ & $1.0013$ & $\lambda_{5/2}/\lambda_{3/2} = 1.7338 \approx \sqrt{3}$ \\
+Flat RN ($T=3\times 10^{-4}$) & $(+\frac{3}{2}, +\frac{3}{2})$ & Gapped ($0.077$) & $0.661$ & --- & Strictly gapped \\
+\midrule
+CCMM ($T=10^{-3}$) & $(+\frac{3}{2}, +\frac{1}{2})$ & $7.7205\,T_H$ & $3.01\times 10^{-5}$ & $0.5008$ & Horizon $\psi_{0,1}$ $\mathrm{SU}(1,1|1)$ singlet ($-\ln T_H$) \\
+CCMM ($T=10^{-3}$) & $(+\frac{3}{2}, -\frac{1}{2})$ & $|\lambda| = 0.7240$--$0.7314$ & $0.113$ & --- & Bulk-resolved $O(1)$ gapped \\
+CCMM ($T=10^{-3}$) & $(+\frac{3}{2}, +\frac{3}{2})$ & $|\lambda| = 0.9539$--$0.9608$ & $0.640$ & --- & Bulk-resolved $O(1)$ gapped \\
+\midrule
+CCMM ($T=10^{-3}, 32\times 12$) & $(+\frac{3}{2}, -\frac{3}{2})$ & $+0.01921 + 0.04467\ii$ & $5.57\times 10^{-3}$ & $0.5739$ & Bulk $\psi_{2,3}$ chiral primary ($0\cdot\ln T_H$) \\
+CCMM ($T=10^{-3}, 24\times 8$) & $(+\frac{1}{2}, -\frac{3}{2})$ & $+0.01633 + 0.01972\ii$ & $3.13\times 10^{-3}$ & $0.5804$ & Present $n_\tau=+\frac{1}{2}$ (no missing mode!) \\
+CCMM ($T=10^{-3}, 24\times 8$) & $(+\frac{1}{2}, -\frac{5}{2})$ & $+0.01379 + 0.01696\ii$ & $3.86\times 10^{-3}$ & $0.6735$ & Present $n_\tau=+\frac{1}{2}$ (bulk $r_{\mathrm{peak}}=0.674$) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ==============================================================================
+\section{Unified Papers I--VII Cross-Dimensional and Non-Axisymmetric Synthesis}
+\label{sec:synthesis}
+% ==============================================================================
+Paper~VII completes the full-spacetime 2D $(r,\theta)$ one-loop quantum gravity atlas initiated in Papers~I--VI across four and five dimensions, equal and unequal charges, real and complexified supersymmetric saddles, and now axisymmetric ($m_\phi = 0$) and non-axisymmetric ($m_\phi \neq 0$) sectors (Table~\ref{tab:papers17}). Together, the seven studies establish a sharp physical taxonomy:
+\begin{enumerate}
+  \item \textbf{True vs.\ artifactual $\PT$-breaking exceptional points:} In 5D $\AdS_5$ (CCLP in Paper~IV and 3-charge STU in Paper~VI), apparent $\PT$-EPs are completely falsified in exact DeWitt-covariant gauge. In 4D, by contrast, $\PT$-EPs are genuinely $R_\xi$-invariant across \emph{both} thermal ($n_\tau = 1, m_\phi = 0$ on flat Kerr and KN--$\AdS_4$, Paper~V) and \emph{stationary non-axisymmetric} ($n_\tau = 0, m_\phi = \pm 1$ on charged KN--$\AdS_4$, Paper~VII) sectors---yet analytic continuation onto the complexified finite-$T_H$ CCMM supersymmetric saddle smoothly unfolds the Jordan branch point with monotonically growing separation as $T_H \to 0$.
+  \item \textbf{Exact zero-free-parameter near-horizon slopes across all zero-mode species:} Full-spacetime 2D PDEs now match first-principles NHEG/BHIT perturbation integrals to $0.02\%$--$0.06\%$ with zero fitted parameters across spin-2 $\mathrm{SL}(2,\mathbb{R})$ (Papers~IV, V, VI), $\mathrm{U}(1)_{\mathrm{EM}}$ / $\mathrm{U}(1)^3$ with bilinear norm inversion (Papers~V, VI), and now $\mathrm{SU}(2)$ rotational modes ($\lambda_{\mathrm{SU}(2)}^{(n)}/T_H = 12\pi n I_*/r_*^4$) together with their complex rotational lifting $\lambda_{1,\pm 1} = c_{\mathrm{SU}(2)}(T_H \mp \frac{\ii}{2\pi}\Omega_H)$ (Paper~VII).
+  \item \textbf{Horizon zero modes vs.\ bulk SCFT resonances:} Breaking axisymmetry cleanly separates near-horizon $\AdS_2$ super-Schwarzian zero modes (missing Killing spinors/diffeomorphisms $\implies \pm\ln T_H$) from bulk global-$\AdS_4$ threshold states---both the bosonic $n_\tau = 0, m_\phi = \pm 1$ Hawking--Reall superradiant mode ($\Omega_H L = 1$) and the fermionic $m_\phi = -\frac{3}{2}, -\frac{5}{2}, \dots$ bulk chiral-primary tower ($\Delta - J - |Q_R| = 0$, complete Matsubara ladder $\implies 0\cdot\ln T_H$).
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Unified Papers I--VII ledger} (\code{data/gate\_p7\_04\_analytic\_nheg\_and\_ledger.json}).}
+\label{tab:papers17}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{1.85cm}
+  >{\raggedright\arraybackslash}p{2.65cm}
+  >{\raggedright\arraybackslash}p{2.75cm}
+  >{\raggedright\arraybackslash}p{3.15cm}
+  >{\raggedright\arraybackslash}p{4.80cm}@{}}
+\toprule
+Paper & Background / Sector & Symmetry & $\ln T_H$ Structure & $\PT$-EP Status \& Core Finding \\
+\midrule
+Paper~I~\cite{Rosero2026Paper1} & 4D Flat Kerr ($m=0$) & $\mathrm{SL}(2,\mathbb{R})\times\mathrm{U}(1)_\phi$ & $+\frac{3}{2}$ / $+\frac{1}{2}$ (fixed $J$) & Genuine vacuum flat-Kerr $\PT$-EP ($\chi_{\mathrm{EP}}=0.9861$, verified in Paper~V). \\
+Paper~II~\cite{Rosero2026Paper2} & 4D KN--$\AdS_4$ real ($m=0$) & Near-1/4-BPS real & Bosonic $+2\ln T_H$ (decoupled) & Initial discovery of charged 4D $\PT$-EP (termination revised in Paper~V). \\
+Paper~III~\cite{Rosero2026Paper3} & 4D Gravitino ($m=+\frac{1}{2}$) & $\mathrm{SU}(1,1|1)$ & Fermionic $-2\ln T_H$ & First direct 2D 16-comp gravitino zero-mode tower on near-1/4-BPS KN--$\AdS_4$. \\
+Paper~IV~\cite{Rosero2026Paper4} & 5D CCLP 1/16-BPS ($m=0$) & $\mathrm{SU}(1,1|1), \mathrm{U}(1)^3$ & Exact $0\cdot\ln T_H$ (mixed) & 5D $\PT$-EP falsified in $\Ocov$; exact 5D DeWitt $R_\xi$, SUSY map, BHIT slopes. \\
+Paper~V~\cite{Rosero2026Paper5} & 4D KN--$\AdS_4$ DeWitt ($m=0$) & $\mathrm{SU}(1,1|1)$ CCMM & Exact $0\cdot\ln T_H$ (holonomy) & 4D $\PT$-EPs confirmed $R_\xi$-invariant; bilinear norm-flip theorem; CCMM pairing. \\
+Paper~VI~\cite{Rosero2026Paper6} & 5D 3-Charge STU ($m=0$) & $\mathrm{SU}(1,1|1)+2\phi$ & Exact $0\cdot\ln T_H$ ($K_R^{\mathrm{hol}}/C_{\mathrm{Sch}}=1$) & 5D STU $\PT$-EP falsified; 28-comp gravitino+gaugino; live FKS dilaton gapping. \\
+Paper~VII (this work) & 4D KN--$\AdS_4$ \& Flat RN ($m\neq 0$) & $\mathrm{SO}(3)\to\mathrm{U}(1)_\phi$; $\mathrm{PSU}(1,1|2)$ vs.\ $\mathrm{SU}(1,1|1)$ & $\frac{3}{2}\ln T\to\frac{1}{2}\ln T+\ln\frac{\Omega_H}{2\pi}$; CP tower $0\cdot\ln T$ & New stationary $n_\tau=0, m=\pm 1$ $\PT$-EP at $a_{\mathrm{EP}}=0.2462$ + CCMM unfolding of $n_\tau=1$ $\PT$-EP; $12\pi I_*/r_*^4$ law; bulk chiral-primary tower. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+\section{Reproducibility, Limitations, and Conclusion}
+\label{sec:conclusion}
+% ==============================================================================
+All computations are self-contained in the standalone release package (\code{src/p7\_00}--\code{src/p7\_05}, \code{src/verify\_all\_paper7.py}, \code{reproduce\_all.sh}) using standard Python (\code{numpy}, \code{scipy}, \code{matplotlib}). Running \texttt{bash reproduce\_all.sh -{}-verify-fast} executes live non-mutating (\texttt{-{}-no-write}) checks across all five gates~P7-00--P7-04, verifies all cross-gate assertions against the archived JSON datasets (\code{data/gate\_p7\_00}--\code{04*.json}), and checks every tracked file against \code{MANIFEST\_SHA256.txt}. Running \texttt{bash reproduce\_all.sh -{}-full} regenerates every archived JSON dataset and the 100\% JSON-driven master figure (Fig.~\ref{fig:master}) from scratch.
+
+Two natural limitations and open directions should be noted explicitly. First, our one-loop operator captures the quadratic spectrum around the stationary Kerr--Newman--$\AdS_4$ saddle; tracking the nonlinear endpoint of the $n_\tau = 0, m_\phi = \pm 1$ Hawking--Reall negative mode (charged black resonators~\cite{DiasSantosWay2015}) and quantifying the non-perturbative role of the stationary charged $\PT$-EP at $a_{\mathrm{EP}} = 0.2462$ in complexified Lefschetz-thimble decompositions remain open questions. Second, extending the full non-axisymmetric $(m_\phi, m_\psi) \neq (0,0)$ DeWitt $R_\xi$ solver to 5D CCLP and 3-charge STU $\AdS_5$ black holes---where two independent Hawking--Reall thresholds $\Omega_1 L = 1$ and $\Omega_2 L = 1$ exist---is an immediate next frontier.
+
+\paragraph{Acknowledgments and AI Disclosure.}
+This work was conducted independently by Edwin Rosero, with computational architecture, symbolic/numerical implementation, verification engineering, and manuscript preparation assisted by Google Gemini. All derivations, spectral implementations, and numerical datasets are made publicly reproducible and open to independent peer critique.
+
+\FloatBarrier
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

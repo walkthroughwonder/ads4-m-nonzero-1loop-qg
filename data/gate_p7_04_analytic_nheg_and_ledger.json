@@ -1,0 +1,167 @@
+{
+  "gate": "P7-04",
+  "status": "PASS",
+  "elapsed_sec": 0.0,
+  "analytic_su2_thermodynamics": [
+    {
+      "rp": 0.4,
+      "L_ads": 1.0,
+      "q_ext": 0.48662100242385764,
+      "I_star_closed": 0.07282758620689657,
+      "I_star_complex_step": 0.07282758620689658,
+      "rel_diff_I": 1.905567454671492e-16,
+      "c_su2_exact": 107.24747334668605,
+      "im_lifting_coeff": 17.06896551724138
+    },
+    {
+      "rp": 0.5,
+      "L_ads": 1.0,
+      "q_ext": 0.6614378277661477,
+      "I_star_closed": 0.15,
+      "I_star_complex_step": 0.15,
+      "rel_diff_I": 0.0,
+      "c_su2_exact": 90.47786842338604,
+      "im_lifting_coeff": 14.4
+    },
+    {
+      "rp": 0.8,
+      "L_ads": 1.0,
+      "q_ext": 1.3670405992508052,
+      "I_star_closed": 0.7118048780487807,
+      "I_star_complex_step": 0.7118048780487807,
+      "rel_diff_I": 0.0,
+      "c_su2_exact": 65.51370045900667,
+      "im_lifting_coeff": 10.426829268292684
+    },
+    {
+      "rp": 1.2,
+      "L_ads": 1.0,
+      "q_ext": 2.767815022720991,
+      "I_star_closed": 2.747803278688524,
+      "I_star_complex_step": 2.747803278688525,
+      "rel_diff_I": 3.2323217116329973e-16,
+      "c_su2_exact": 49.95647334396883,
+      "im_lifting_coeff": 7.9508196721311455
+    },
+    {
+      "rp": 1.0,
+      "L_ads": null,
+      "q_ext": 1.0,
+      "I_star_closed": 1.0,
+      "I_star_complex_step": 1.0,
+      "rel_diff_I": 0.0,
+      "c_su2_exact": 37.69911184307752,
+      "im_lifting_coeff": 6.0
+    }
+  ],
+  "hurwitz_zeta_and_scft_bounds": {
+    "zeta_H_full_tower_sum": 0.0,
+    "zeta_H_missing_one_mode": -1.0,
+    "sym_cancellation_max_err": 5.551115123125783e-17,
+    "scft_bps_table": [
+      {
+        "field": "Graviton (l=j>=2)",
+        "Q_R": 0,
+        "Delta_min": "j + 1",
+        "J": "j",
+        "bps_margin": "1 (strictly gapped at OmH=Phi=1)"
+      },
+      {
+        "field": "SO(3,2) descendant (|m|=1)",
+        "Q_R": 0,
+        "Delta_min": "1",
+        "J": "1",
+        "bps_margin": "0 at OmH*L = 1 (exact Hawking-Reall zero mode)"
+      },
+      {
+        "field": "Graviphoton (l=j>=1)",
+        "Q_R": 0,
+        "Delta_min": "j + 1",
+        "J": "j",
+        "bps_margin": "1 (strictly gapped at OmH=Phi=1)"
+      },
+      {
+        "field": "Gravitino aligned (m=+1/2)",
+        "Q_R": -1,
+        "Delta_min": "NHEG AdS2",
+        "J": "1/2",
+        "bps_margin": "SU(1,1|1) zero mode (missing n=+1/2 => -1 ln T_H)"
+      },
+      {
+        "field": "Gravitino chiral primary (m=-3/2,-5/2,...)",
+        "Q_R": -1,
+        "Delta_min": "|m| + 1",
+        "J": "|m|",
+        "bps_margin": "0 at OmH*L = Phi_e = 1 (all n_tau present => 0 ln T_H)"
+      }
+    ]
+  },
+  "cross_gate_checks": {
+    "p7_01_max_extrap_rel_err": 0.00025429384054258665,
+    "p7_01_1d_vs_2d_max_rel": 4.262180261406859e-12,
+    "p7_02_vac_rxi_spread": 8.087120259568057e-06,
+    "p7_02_chg_a_EP": 0.24618186523650926,
+    "p7_02_chg_R2": 0.9998565418193612,
+    "p7_03_ccmm_unfolded_sep": 2.4089089126722656,
+    "p7_03_flat_doublet_diff": 1.234532996582224e-10,
+    "p7_03_cp_m32_r_peak": 0.5738666159155905
+  },
+  "unified_papers_1_to_7_ledger": [
+    {
+      "paper": "Paper I",
+      "background": "4D Flat Kerr (m=0)",
+      "symmetry": "SL(2,R) x U(1)_phi",
+      "lnT_coeff": "+3/2 + 1/2 (fixed J) / 2D exact",
+      "pt_ep": "Yes (vacuum flat Kerr, chi_EP=0.9861; confirmed in Paper V)",
+      "key_result": "First full-spacetime 2D near-extremal Kerr 1-loop spectrum"
+    },
+    {
+      "paper": "Paper II",
+      "background": "4D KN-AdS4 real slice (m=0)",
+      "symmetry": "Near-1/4-BPS real",
+      "lnT_coeff": "Bosonic +2 ln T (harmonic)",
+      "pt_ep": "Yes (n_tau=1, q=0.625)",
+      "key_result": "Discovery of graviton-photon PT-breaking exceptional point"
+    },
+    {
+      "paper": "Paper III",
+      "background": "4D KN-AdS4 gravitino (m=+1/2)",
+      "symmetry": "SU(1,1|1)",
+      "lnT_coeff": "Fermionic -2 ln T",
+      "pt_ep": "N/A (fermion)",
+      "key_result": "Direct 2D 16-component gravitino zero-mode tower"
+    },
+    {
+      "paper": "Paper IV",
+      "background": "5D CCLP 1/16-BPS (m=0)",
+      "symmetry": "SU(1,1|1), U(1)^3",
+      "lnT_coeff": "Exact 0 ln T (mixed fixed-J)",
+      "pt_ep": "Falsified in O_cov (UV/gauge artifact)",
+      "key_result": "5D DeWitt R_xi, CCMM SUSY map, zero-parameter BHIT slopes"
+    },
+    {
+      "paper": "Paper V",
+      "background": "4D KN-AdS4 DeWitt R_xi (m=0)",
+      "symmetry": "SU(1,1|1) complex CCMM",
+      "lnT_coeff": "Exact 0 ln T (holonomy-shifted)",
+      "pt_ep": "Confirmed gauge-invariant (n_tau=1, m=0)",
+      "key_result": "Exact 4D DeWitt R_xi invariance, bilinear norm flip, CCMM pairing"
+    },
+    {
+      "paper": "Paper VI",
+      "background": "5D 3-Charge STU Wu (m=0)",
+      "symmetry": "SU(1,1|1) + 2 dilatons",
+      "lnT_coeff": "Exact 0 ln T (K_R^hol/C_Sch = 1)",
+      "pt_ep": "Falsified in O_cov (strictly real)",
+      "key_result": "28-comp gravitino+gaugino, BF-bound dilatons, exact STU SUSY"
+    },
+    {
+      "paper": "Paper VII",
+      "background": "4D KN-AdS4 & Flat RN (m != 0)",
+      "symmetry": "SO(3) -> U(1)_phi; PSU(1,1|2) vs SU(1,1|1)",
+      "lnT_coeff": "3/2 ln T -> 1/2 ln T + ln(OmH/2pi); CP tower 0 ln T",
+      "pt_ep": "New stationary n_tau=0, m=+/-1 PT-EP + CCMM unfolding of n_tau=1 PT-EP",
+      "key_result": "12*pi*I*/r^4 SU(2) law, Hawking-Reall OmH*L=1 zero/neg mode, bulk chiral-primary gravitino tower"
+    }
+  ]
+}

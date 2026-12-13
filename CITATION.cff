@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "Non-Axisymmetric (m_phi != 0) Full-Spacetime 2D (r, theta) One-Loop Quantum Gravity on Four-Dimensional Kerr-Newman-AdS4 and Flat Reissner-Nordstrom Black Holes"
+message: "If you use this software, datasets, or manuscript, please cite this artifact."
+type: software
+authors:
+  - family-names: Rosero
+    given-names: Edwin
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-13"
+keywords:
+  - quantum gravity
+  - Kerr-Newman-AdS4
+  - Reissner-Nordstrom
+  - non-axisymmetric perturbations
+  - DeWitt supermetric
+  - R_xi gauge invariance
+  - Hawking-Reall superradiance
+  - PT-symmetry breaking
+  - exceptional points
+  - Rarita-Schwinger
+  - chiral primary
+  - Super-Schwarzian
+  - spectral methods
